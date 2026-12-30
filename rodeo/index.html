@@ -58,9 +58,32 @@ dialog .round,dialog .pill{border-color:#42171366}
 #grid button{position:relative;aspect-ratio:2/3;background:#efa966;border:3px double #672413;border-radius:5px;font:bold 26px Georgia}
 #grid button:hover{transform:translateY(-3px)}
 #grid img{position:absolute;inset:0;width:100%;height:100%}
-.zoom{background:transparent;color:var(--cream);text-align:center}
-.zoom img{height:min(60svh,85vw);display:block;margin:auto}
-.zoom .round{margin-left:auto;border-color:white}
+
+.zoom{background:transparent;color:var(--cream);width:min(1180px,96vw);max-width:96vw;max-height:97dvh;padding:0 2vw 3vh;overscroll-behavior:contain}
+.zoom::backdrop{background:#20080bf2;backdrop-filter:blur(10px)}
+.zoom .round{margin-left:auto;border-color:#fff9;position:sticky;top:2px;z-index:2;background:#35151b}
+.profile{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:6%;padding:1.5rem 1vw}
+.zoom img{width:100%;max-height:73dvh;object-fit:contain;display:block;filter:drop-shadow(0 14px 14px #0007);transform-origin:50% 12%;animation:sway 5.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.7deg)}50%{transform:rotate(1.7deg)}}
+.zoom small{color:#ffb071;letter-spacing:.18em}
+.zoom h2{margin:12px 0 0;font-size:clamp(38px,5vw,76px)}
+.zoom h3{margin:8px 0 20px;font:bold clamp(20px,2vw,30px)/1.16 Georgia;color:#ffca91;text-wrap:balance}
+.zoom p{font:400 clamp(18px,1.53vw,23px)/1.56 Arial,sans-serif;margin:0;color:#fffaed;text-wrap:pretty}
+body:has(.zoom[open]){overflow:hidden}
+body:has(.zoom[open]) main *{animation-play-state:paused}
+@media(max-width:740px) and (orientation:portrait){
+.zoom{padding:0 5vw 25px}
+.profile{display:flex;flex-direction:column;gap:22px;padding:0}
+.zoom img{height:min(34dvh,69vw);width:auto}
+.zoom h2{margin-top:5px;font-size:38px}
+.zoom h3{margin:4px 0 14px;font-size:21px}
+.zoom p{font-size:17px;line-height:1.5}
+}
+@media(orientation:landscape) and (max-height:590px){
+.profile{align-items:start;grid-template-columns:34% 1fr;padding:0 0 20px}
+.zoom img{position:sticky;top:8vh}
+.zoom p{font-size:16px}
+}
 @media(max-aspect-ratio:11/10){
 .host{display:none}.card{height:min(40%,57vw);top:45%}.track{top:46%;width:130%;height:17%}
 h1{top:14%;height:14%}.copy{bottom:auto;top:68%;left:5%;width:90%;max-width:none;text-align:center}
@@ -92,8 +115,9 @@ small{font-size:10px}.copy{top:65%}h1{top:13%;height:13%}h1 svg{scale:1.04 1.38}
 <div class="row controls"><button class="round" id="prev" aria-label="Poprzednia osoba">←</button><div id="counter"></div><button class="round" id="next" aria-label="Następna osoba">→</button></div>
 <small><span id="score"></span><span id="progress"><span id="bar"></span></span></small></footer></main>
 <dialog id="all"><div class="row"><strong>Listy gończe</strong><button class="round" aria-label="Zamknij">×</button></div><div id="grid"></div><button class="pill" id="restart">Zacznij od nowa</button></dialog>
-<dialog class="zoom"><button class="round" aria-label="Zamknij">×</button><img alt=""><h2></h2></dialog>
+<dialog class="zoom" aria-labelledby="guestName guestTitle" aria-describedby="bio"><button class="round" aria-label="Zamknij">×</button><div class="profile"><img alt="" style="aspect-ratio:533/800"><article><small id="serial"></small><h2 id="guestName"></h2><h3 id="guestTitle"></h3><p id="bio"></p></article></div></dialog>
 <script>
+const bios=["W miasteczku nie ma tajemnicy, której nie dałoby się rozliczyć. Zna każdą cyfrę, każdy rachunek i niejeden sposób na odzyskanie pieniędzy, które innym przepadłyby w urzędowych papierach. Podobno nawet szeryf dwa razy zastanawia się, zanim pokaże jej swoje księgi rachunkowe.", "Kobieta, która potrafi utrzymać w ryzach nawet najbardziej niesforną bandę rewolwerowców. W przeszłości miała do czynienia z mięsnym interesem, dziś dowodzi ludźmi w wielkiej fabryce, gdzie powstają wynalazki, bez których życie na pograniczu byłoby znacznie trudniejsze. Jej rumak Matiz może nie wygląda groźnie, ale podobno niejeden szybki koń nie nadąża za jego właścicielką.", "Człowiek, którego w miasteczku zna każdy. Szacunek zdobył nie gadaniem, lecz konkretnymi interesami. Handluje częściami do koni mechanicznych i potrafi znaleźć brakujący element nawet do najbardziej rozklekotanego powozu. Kiedy Piotrek zabiera głos, reszta saloonu zazwyczaj milknie.", "W świecie, w którym większość ludzi ufa koniom i rewolwerom, Artur ufa maszynom. Testuje mechaniczne wynalazki i szuka usterek, zanim te zdążą narobić kłopotów. Potrafi godzinami rozmawiać z urządzeniem, którego nikt poza nim nie rozumie. Niektórzy twierdzą, że to on pierwszy odkryje, jeśli w miasteczku coś przestanie działać.", "Ma głowę do liczb, oko do szczegółów i talent do łączenia faktów, których inni nawet nie zauważają. W miasteczku pełni rolę komisarza, choć nie samym śledztwem żyje. Ostatnio wpadł na pomysł, by dostarczać jedzenie prosto pod drzwi mieszkańców, dzięki czemu nawet najbardziej zapracowani kowboje nie muszą ruszać się ze swoich rancz. Ma smykałkę do organizacji, ale i charakter, który nie pozwala mu łatwo odpuścić. Lepiej nie znaleźć się na jego celowniku!", "Dla niej nie ma zbyt trudnego przypadku, jeśli chodzi o czworonożnych mieszkańców miasteczka. Ratuje zwierzęta, zna się na ich charakterach i potrafi rozpoznać chorego rumaka z odległości stu kroków. W domu czekają na nią Liam i wierny pies Stormi. Lepiej nie wchodzić jej w drogę, gdy walczy o życie swojego pacjenta.", "Pojawiła się w miasteczku z dalekiego, północnego landu, a jej przeszłość owiana jest tajemnicą. Nikt dokładnie nie wie, co sprowadziło ją na Dziki Zachód. Mówi z nutą obcego akcentu i nie zawsze zdradza, co naprawdę myśli. Jedno jest pewne – nie przybyła tutaj bez powodu.", "Nic nie umknie jej uwadze. Potrafi godzinami analizować nagrania z kamer i wyłapywać szczegóły, których inni nawet nie zauważają. Dawniej pracowała przy obsłudze wesel, więc wie, że za każdym uśmiechem może kryć się jakaś historia. Jeśli ktoś myśli, że uda mu się ukryć swoje przewinienia, powinien dwa razy się zastanowić.", "Człowiek papierów, pieczątek i niekończących się procedur. W miasteczku nie załatwisz niczego bez jego podpisu. Zna wszystkie lokalne przepisy, a jego biurko skrywa więcej dokumentów niż niejeden bank. Na pierwszy rzut oka spokojny i poukładany. W końcu ktoś musi pilnować porządku w tym całym chaosie.", "Zna sekrety produkcji najlepszych kiełbas, kabanosów i parówek. Potrafi rozpoznać skład nawet najbardziej podejrzanej mieszanki. Po godzinach zajmuje się urządzaniem własnego kąta, bo nawet na Dzikim Zachodzie trzeba mieć gdzie wracać. Ma oko do szczegółów i nie lubi fuszerki.", "W miasteczku mówią, że trochę postradał zmysły. Zamiast rozmawiać o koniach i pogodzie, godzinami opowiada o programowaniu, maszynach i wynalazkach, których nikt nie potrafi zrozumieć. Twierdzi, że kiedyś wszystkie powozy będą sterowane bez woźnicy. Większość mieszkańców puka się w czoło, ale kto wie, może właśnie on wyprzedza swoją epokę?", "Zajmuje się handlem na odległość, więc nawet na Dzikim Zachodzie potrafi sprzedać coś, czego nikt jeszcze nie widział. Kocha zwierzęta bardziej niż niejednego człowieka, a mięso omija szerokim łukiem. Zawsze uśmiechnięta, życzliwa i gotowa wysłuchać cudzych problemów. Uważaj jednak – nawet najspokojniejsza dusza ma swoje granice.", "Człowiek od technicznych zagadek i usprawniania wszystkiego, co da się usprawnić. Posiada najszybszego konia w całym miasteczku – Golfa. Podobno potrafi przejechać nim przez pustynię szybciej, niż inni zdążą osiodłać swoje rumaki. Zawsze ma plan, choć nie każdy wie, dokąd właściwie zmierza.", "Naprawi każdy powóz, podłączy każdą instalację i poradzi sobie z usterką, której inni nawet nie potrafią zlokalizować. Ma jednak pewną słabość – piękne damy. Choć jego serce pozostaje oficjalnie wolne, w saloonie krążą plotki o licznych złamanych sercach. On sam twierdzi, że to tylko nieporozumienia techniczne.", "W miasteczku pilnuje, by żaden dług nie został zapomniany. Jej nazwisko pojawia się w rozmowach tych, którzy mają coś do ukrycia przed wierzycielami. Charakterystyczny tatuaż przy obojczyku sprawia, że trudno pomylić ją z kimkolwiek innym. Nie wiadomo, czy bardziej niebezpieczne są jej kontakty, czy pamięć do cudzych zobowiązań.", "Człowiek, który potrafi zrobić hałas większy niż strzelanina pod saloonem. Znany muzyk, którego rytmy rozbrzmiewają w całym miasteczku. Gdy Patryk siada za bębnami, nawet najbardziej ponury kowboj zaczyna podrygiwać. Podobno zna rytm każdej dobrej ucieczki.", "W jej laboratorium dzieją się rzeczy, których zwykli mieszkańcy saloonu nie są w stanie pojąć. Miesza, bada i eksperymentuje, a jej specjalnością są tajemnicze mikstury pachnące lepiej niż cały saloon. Niektórzy twierdzą, że potrafi zamienić zwykły wosk w prawdziwe złoto. Lepiej nie pytać, co jeszcze znajduje się w jej fiolkach.", "Buduje drogi, po których inni mogą uciekać przed szeryfem. Człowiek o niespożytej energii, zawsze gotowy do żartów i małych rozrób. Gdy w miasteczku coś się wali, Szymon najpierw sprawdza, czy da się to naprawić, a potem zastanawia się, czy przypadkiem sam nie miał z tym nic wspólnego.", "Współprowadzi z mężem mobilny interes, który serwuje jedzenie spragnionym i głodnym wędrowcom. Zna się na smakach, ale sama mięsa nie jada. Jej największą słabością są koty – podobno potrafi przerwać nawet najważniejsze spotkanie, jeśli gdzieś w pobliżu miauknie jakiś futrzasty mieszkaniec. Nie daj się zwieść jej łagodności.", "Przybył z Krakowa, by podbić gospodarczo Dziki Zachód. Prowadzi własne interesy, organizuje pojedynki strzeleckie i karmi głodnych wędrowców. Potrafi sprzedać pomysł, zanim ktokolwiek zdąży zapytać o cenę. Podobno ma więcej planów biznesowych niż mieszkańcy miasteczka koni.", "Zna ludzi, którzy znają ludzi. Zajmuje się karierami gwiazd, pilnuje ich interesów i wie, jak zrobić z przeciętnego kowboja prawdziwą sławę. W miasteczku ma sporo znajomości, a jej kontakty mogą otworzyć niemal każde drzwi. Nie każdy jednak cieszy się z tego, jak dobrze zna cudze sprawy."]
 const guests=`Klaudia|Postrach Urzędu Skarbowego
 Marlena|Pani od Chłodnych Interesów
 Piotrek|Szeryf i Handlarz Żelastwem
@@ -123,9 +147,13 @@ try{seen=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(i=>guests[i]
 const colors=[['#ffac54','#eb5224','#a52317'],['#ffade2','#cf3567','#751036'],['#ffba61','#ba491a','#73220f'],['#8adbb6','#197b74','#093d44'],['#e99993','#a42f39','#581322'],['#f5a1d1','#975493','#44255a']]
 const cards=guests.map(([name,role],i)=>{
  const btn=document.createElement('button')
- btn.className='card';btn.innerHTML='<img draggable="false" alt="" src="'+pad(i)+'.png">'
- btn.onclick=()=>{if(Date.now()<block)return;if(i!==current)return show(i)
- $('.zoom img').src=pad(i)+'.png';$('.zoom h2').textContent=name+' – '+role;zoom.showModal()}
+ btn.className='card';btn.innerHTML='<img draggable="false" alt="" src="'+pad(i)+'.webp">'
+ btn.onclick=()=>{if(Date.now()<block)return;if(i!==current)show(i)
+ $('.zoom img').src=pad(i)+'.webp';$('#serial').textContent='★  List gończy nr '+pad(i)
+ $('#guestName').textContent=name
+ $('#guestTitle').textContent=role
+ $('#bio').textContent=bios[i]
+ zoom.showModal();zoom.scrollTop=0}
  $('#stage').append(btn);return btn
 })
 function move(el,frames,duration=700){
@@ -156,7 +184,7 @@ function show(index){
  const visible=a<=2
  b.style.cssText='--x:'+side*[0,111,200,256][Math.min(a,3)]+'%;--y:'+[-1,-5,-11,-16][Math.min(a,3)]+'%;--angle:'+(a?side*(10+a*2):-2)+'deg;--tilt:'+(-side*17)+'deg;--size:'+([1,.76,.53][a]||.3)+';--bright:'+([1,.83,.62][a]||.4)+';opacity:'+Number(visible)+';z-index:'+(10-a)+';pointer-events:'+(visible?'auto':'none')
  b.inert=!visible;b.setAttribute('aria-current',String(!a))
- b.setAttribute('aria-label',a?'Pokaż kartę '+pad(i):'Powiększ plakat – '+name)
+ b.setAttribute('aria-label','Pokaż plakat i opis – '+name+' – '+role)
  })
 }
 function reset(){if(confirm('Rozpocząć pokaz od pierwszej osoby i wyzerować licznik?')){seen.clear();all.close();show(0)}}
@@ -170,7 +198,7 @@ $('#list').onclick=()=>{
  grid.replaceChildren()
  guests.forEach(([n,r],i)=>{
  const b=document.createElement('button')
- b.innerHTML=seen.has(i)?'<img alt="'+n+' – '+r+'" src="'+pad(i)+'.png">':pad(i)
+ b.innerHTML=seen.has(i)?'<img alt="'+n+' – '+r+'" src="'+pad(i)+'.webp">':pad(i)
  b.onclick=()=>{all.close();show(i)};grid.append(b)
  })
  all.showModal()
