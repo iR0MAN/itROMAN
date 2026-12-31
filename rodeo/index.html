@@ -156,6 +156,16 @@ body:has(#intro:not([hidden])){overflow:hidden}
 @media(max-height:520px){#intro button{padding:7px 12px;font-size:12px}#intro #start{font-size:14px;padding:8px 16px}#speech{gap:4px;outline-offset:-5px}#skip,#pause{top:1svh}#words{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#entry{display:none!important}}
 </style>
+<style>
+body:has(#canyon:not([hidden])) main,#intro:has(#canyon:not([hidden]):not(.inside)) :is(#saloon,.badge,.dust),#intro:has(#canyon:not([hidden]):not(.inside)):after{visibility:hidden}
+#canyon{position:absolute;inset:0;z-index:7;overflow:hidden;background:#512715;pointer-events:none}
+#valley,#gate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#valley{transform:scale(1.12) translateX(4%)}
+#skytitle{position:absolute;top:3%;left:0;right:0;font:900 min(22vh,19vw)/1 Georgia;color:#fff4d8eb;letter-spacing:-.04em;text-shadow:0 2px 20px #85351f33}
+#canyon:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#280a0355)}
+@media(max-aspect-ratio:1/1){#skytitle{top:14%}}
+</style>
+<script src="scene.js"></script>
 <section id="intro" aria-label="Powitanie w saloonie">
 <div id="saloon">
 <h2>RODEO</h2>
@@ -163,6 +173,7 @@ body:has(#intro:not([hidden])){overflow:hidden}
 <div id="speech"><span id="who">Marlena &amp; Klaudia</span><p id="words">Witajcie na Dzikim Zachodzie!</p><button id="start" hidden>▶ Odtwórz z dźwiękiem</button></div>
 </div>
 <span class="badge" aria-hidden="true">✪</span><span class="badge right" aria-hidden="true">✪</span>
+<div id="canyon" aria-hidden="true" hidden><img id="valley" src="desert.webp" alt="" fetchpriority="high"><span id="skytitle">RODEO</span><img hidden id="still" src="welcome.webp" alt=""><canvas id="gate"></canvas></div>
 <div id="entry" aria-hidden="true"><div class="timber"></div><b>SALOON</b><div id="doorway"><div class="leaf"><i></i></div><div class="leaf right"><i></i></div></div></div>
 <button id="skip">Pomiń intro →</button><button id="pause" hidden>Ⅱ Pauza</button>
 </section>
@@ -311,7 +322,7 @@ function caption(){
  if(!film.paused&&!intro.hidden)frame=requestAnimationFrame(caption)
 }
 function closeIntro(){
- run++;clearTimeout(timer);cancelAnimationFrame(frame);intro.hidden=true;film.pause();main.inert=false
+ run++;clearTimeout(timer);cancelAnimationFrame(flight);canyon.hidden=true;cancelAnimationFrame(frame);intro.hidden=true;film.pause();main.inert=false
  replay.focus({preventScroll:true})
 }
 function blocked(){
@@ -327,13 +338,53 @@ async function play(){
  start.hidden=true
  try{await film.play()}catch(e){if(id===run)blocked()}
 }
+const gate=$('#gate'),canyon=$('#canyon'),still=$('#still')
+let renderGate,flight
+function setupGate(){
+ if(!renderGate){
+  const k=Math.min(devicePixelRatio,1440/innerWidth,1300/innerHeight)
+  renderGate=window.shoot(gate,Math.round(innerWidth*k),Math.round(innerHeight*k))
+ }
+}
+async function approach(stamp){
+ if(reduce){play();return}
+ function fallback(){
+  if(run!==stamp)return
+  canyon.hidden=true;entry.hidden=false;entry.classList.add('moving')
+  timer=setTimeout(play,2450)
+ }
+ try{
+  if(!window.shoot||gate.dataset.lost)return fallback()
+  entry.hidden=true;canyon.classList.remove("inside");canyon.hidden=false;canyon.style.opacity=1
+  const ready=Promise.all([still.decode(),$('#valley').decode()]).then(()=>true)
+  if(!await Promise.race([ready,new Promise(resolve=>setTimeout(()=>resolve(false),4000))]))return fallback()
+  if(stamp!==run)return
+  setupGate()
+  let zero
+  const tick=now=>{
+   if(run!==stamp)return
+   if(gate.dataset.lost)return fallback()
+   const first=zero===undefined;if(first)zero=now
+   const t=Math.max(0,Math.min(1,(now-zero)/4650))
+   try{renderGate(t)}catch{return fallback()}if(first)zero=performance.now()
+   $('#valley').style.transform='scale('+(1.12+t*.16)+') translateX('+(4-t*10)+'%)'
+   $('#skytitle').style.opacity=Math.max(0,1-t*3.1)
+   canyon.classList.toggle('inside',t>.79);canyon.style.opacity=Math.min(1,(1-t)/.125)
+   if(t<1)flight=requestAnimationFrame(tick)
+   else{canyon.hidden=true;play()}
+  }
+  flight=requestAnimationFrame(tick)
+ }catch{fallback()}
+}
+gate.addEventListener('webglcontextlost',()=>gate.dataset.lost='1')
+
 function begin(){
  run++;main.inert=true;intro.hidden=false;entry.classList.remove("moving");entry.hidden=true
  void entry.offsetWidth;entry.hidden=false
  film.currentTime=0;delete duo.dataset.turn
  who.textContent='Marlena & Klaudia';words.textContent='Witajcie na Dzikim Zachodzie!'
  start.hidden=pause.hidden=true
- const stamp=run;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(run!==stamp)return;entry.classList.add("moving");timer=setTimeout(play,reduce?0:2450)}))
+ approach(run)
 }
 film.onplaying=()=>{if(intro.hidden){film.pause();return}pause.hidden=false;start.hidden=true;cancelAnimationFrame(frame);caption()}
 film.onpause=()=>{if(!intro.hidden&&!film.ended){cancelAnimationFrame(frame);pause.hidden=true;start.hidden=false;start.textContent='▶ Wznów'}}
