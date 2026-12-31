@@ -78,6 +78,7 @@ body:has(#intro:not([hidden])) main *,body:has(dialog[open]) #mist:before,body:h
 #fill{display:block;height:100%;background:#ffcf77}
 .steps{justify-content:flex-start;flex-wrap:wrap;margin:20px auto 0}
 .steps button{font-size:14px}
+html:not(.showAudio) :is(#track,#storyTrack){display:none}
 #track{display:block;width:100%;height:42px;margin-top:16px}#track[hidden]{display:none}
 .zoom::backdrop{background:#100a04ed}.zoom h2{font-family:Georgia,serif}.zoom small{text-transform:uppercase}
 .zoom.reveal .profile>img{animation:turn .83s cubic-bezier(.15,.55,.26,1),sway 5.2s ease-in-out .83s infinite}
@@ -343,6 +344,15 @@ greeting.preload='auto'
 function stopGreeting(){greeting.pause();greeting.currentTime=0}
 
 
+const audioUI=document.documentElement.classList
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.defaultPrevented)return
+ if(e.key.toLowerCase()!=='p'||e.target.isContentEditable||e.target.matches?.('input,textarea,select'))return
+ audioUI.toggle('showAudio')
+})
+function blockedAudio(err){
+ if(err.name==='NotAllowedError')audioUI.add('showAudio')
+}
 let unlocked=0,active=-1
 try{const n=Number(localStorage.getItem(progressKey));if(Number.isInteger(n)&&n>=0&&n<=total)unlocked=n}catch{}
 const slots=guests.map((_,i)=>{
@@ -392,7 +402,7 @@ function present(i){
   audio.src=recordings[pad(i)]
   audio.setAttribute('aria-label','Nagranie – '+name+' – '+role)
   audio.hidden=false
-  audio.play().catch(()=>{})
+  audio.play().catch(blockedAudio)
  }
  zoom.classList.remove('reveal')
  if(!zoom.open)zoom.showModal()
@@ -512,7 +522,7 @@ clip.onended=()=>{
   lastCue=-1
   story.currentTime=0
   updateStory()
-  story.play().catch(()=>story.focus())
+  story.play().catch(err=>{blockedAudio(err);story.focus()})
  },5000)
 }
 $('#leaveStory').onclick=()=>{
