@@ -78,7 +78,7 @@ body:has(#intro:not([hidden])) main *,body:has(dialog[open]) #mist:before,body:h
 #fill{display:block;height:100%;background:#ffcf77}
 .steps{justify-content:flex-start;flex-wrap:wrap;margin:20px auto 0}
 .steps button{font-size:14px}
-#track{width:100%;margin-top:16px}
+#track{display:block;width:100%;height:42px;margin-top:16px}#track[hidden]{display:none}
 .zoom::backdrop{background:#100a04ed}.zoom h2{font-family:Georgia,serif}.zoom small{text-transform:uppercase}
 .zoom.reveal .profile>img{animation:turn .83s cubic-bezier(.15,.55,.26,1),sway 5.2s ease-in-out .83s infinite}
 .zoom.reveal article{animation:appear .38s .45s backwards}
@@ -190,7 +190,7 @@ body:has(#canyon:not([hidden])) main{visibility:hidden}
 <div class="row"><button id="restart" class="reset">Zacznij od nowa</button><button class="pill round" id="full" aria-label="Pełny ekran" title="Pełny ekran"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></header>
 <section id="grid" aria-label="Karty gości"><div id="mist" aria-hidden="true"></div></section>
 <div class="foot"><div id="score" aria-live="polite"><span id="scoreText"></span><span id="count"><span id="fill"></span></span></div><button id="open" class="cta"></button></div>
-</main><dialog class="zoom" aria-labelledby="guestName guestTitle" aria-describedby="bio"><button class="round" aria-label="Zamknij">×</button><div class="profile"><img alt="" style="aspect-ratio:533/800"><article><small id="serial"></small><h2 id="guestName"></h2><h3 id="guestTitle"></h3><p id="bio"></p><audio controls hidden id="track" aria-label="Nagranie gościa"></audio><div class="steps"><button class="cta" id="advance"></button><button class="reset" id="return">Wróć do kart</button></div></article></div></dialog>
+</main><dialog class="zoom" aria-labelledby="guestName guestTitle" aria-describedby="bio"><button class="round" aria-label="Zamknij">×</button><div class="profile"><img alt="" style="aspect-ratio:533/800"><article><small id="serial"></small><h2 id="guestName"></h2><h3 id="guestTitle"></h3><p id="bio"></p><audio controls hidden id="track" preload="auto" aria-label="Nagranie gościa"></audio><div class="steps"><button class="cta" id="advance"></button><button class="reset" id="return">Wróć do kart</button></div></article></div></dialog>
 <script>
 const bios=["W miasteczku nie ma tajemnicy, której nie dałoby się rozliczyć. Zna każdą cyfrę, każdy rachunek i niejeden sposób na odzyskanie pieniędzy, które innym przepadłyby w urzędowych papierach. Podobno nawet szeryf dwa razy zastanawia się, zanim pokaże jej swoje księgi rachunkowe.", "Kobieta, która potrafi utrzymać w ryzach nawet najbardziej niesforną bandę rewolwerowców. W przeszłości miała do czynienia z mięsnym interesem, dziś dowodzi ludźmi w wielkiej fabryce, gdzie powstają wynalazki, bez których życie na pograniczu byłoby znacznie trudniejsze. Jej rumak Matiz może nie wygląda groźnie, ale podobno niejeden szybki koń nie nadąża za jego właścicielką.", "Człowiek, którego w miasteczku zna każdy. Szacunek zdobył nie gadaniem, lecz konkretnymi interesami. Handluje częściami do koni mechanicznych i potrafi znaleźć brakujący element nawet do najbardziej rozklekotanego powozu. Kiedy Piotrek zabiera głos, reszta saloonu zazwyczaj milknie.", "W świecie, w którym większość ludzi ufa koniom i rewolwerom, Artur ufa maszynom. Testuje mechaniczne wynalazki i szuka usterek, zanim te zdążą narobić kłopotów. Potrafi godzinami rozmawiać z urządzeniem, którego nikt poza nim nie rozumie. Niektórzy twierdzą, że to on pierwszy odkryje, jeśli w miasteczku coś przestanie działać.", "Ma głowę do liczb, oko do szczegółów i talent do łączenia faktów, których inni nawet nie zauważają. W miasteczku pełni rolę komisarza, choć nie samym śledztwem żyje. Ostatnio wpadł na pomysł, by dostarczać jedzenie prosto pod drzwi mieszkańców, dzięki czemu nawet najbardziej zapracowani kowboje nie muszą ruszać się ze swoich rancz. Ma smykałkę do organizacji, ale i charakter, który nie pozwala mu łatwo odpuścić. Lepiej nie znaleźć się na jego celowniku!", "Dla niej nie ma zbyt trudnego przypadku, jeśli chodzi o czworonożnych mieszkańców miasteczka. Ratuje zwierzęta, zna się na ich charakterach i potrafi rozpoznać chorego rumaka z odległości stu kroków. W domu czekają na nią Liam i wierny pies Stormi. Lepiej nie wchodzić jej w drogę, gdy walczy o życie swojego pacjenta.", "Pojawiła się w miasteczku z dalekiego, północnego landu, a jej przeszłość owiana jest tajemnicą. Nikt dokładnie nie wie, co sprowadziło ją na Dziki Zachód. Mówi z nutą obcego akcentu i nie zawsze zdradza, co naprawdę myśli. Jedno jest pewne – nie przybyła tutaj bez powodu.", "Nic nie umknie jej uwadze. Potrafi godzinami analizować nagrania z kamer i wyłapywać szczegóły, których inni nawet nie zauważają. Dawniej pracowała przy obsłudze wesel, więc wie, że za każdym uśmiechem może kryć się jakaś historia. Jeśli ktoś myśli, że uda mu się ukryć swoje przewinienia, powinien dwa razy się zastanowić.", "Człowiek papierów, pieczątek i niekończących się procedur. W miasteczku nie załatwisz niczego bez jego podpisu. Zna wszystkie lokalne przepisy, a jego biurko skrywa więcej dokumentów niż niejeden bank. Na pierwszy rzut oka spokojny i poukładany. W końcu ktoś musi pilnować porządku w tym całym chaosie.", "Zna sekrety produkcji najlepszych kiełbas, kabanosów i parówek. Potrafi rozpoznać skład nawet najbardziej podejrzanej mieszanki. Po godzinach zajmuje się urządzaniem własnego kąta, bo nawet na Dzikim Zachodzie trzeba mieć gdzie wracać. Ma oko do szczegółów i nie lubi fuszerki.", "W miasteczku mówią, że trochę postradał zmysły. Zamiast rozmawiać o koniach i pogodzie, godzinami opowiada o programowaniu, maszynach i wynalazkach, których nikt nie potrafi zrozumieć. Twierdzi, że kiedyś wszystkie powozy będą sterowane bez woźnicy. Większość mieszkańców puka się w czoło, ale kto wie, może właśnie on wyprzedza swoją epokę?", "Zajmuje się handlem na odległość, więc nawet na Dzikim Zachodzie potrafi sprzedać coś, czego nikt jeszcze nie widział. Kocha zwierzęta bardziej niż niejednego człowieka, a mięso omija szerokim łukiem. Zawsze uśmiechnięta, życzliwa i gotowa wysłuchać cudzych problemów. Uważaj jednak – nawet najspokojniejsza dusza ma swoje granice.", "Człowiek od technicznych zagadek i usprawniania wszystkiego, co da się usprawnić. Posiada najszybszego konia w całym miasteczku – Golfa. Podobno potrafi przejechać nim przez pustynię szybciej, niż inni zdążą osiodłać swoje rumaki. Zawsze ma plan, choć nie każdy wie, dokąd właściwie zmierza.", "Naprawi każdy powóz, podłączy każdą instalację i poradzi sobie z usterką, której inni nawet nie potrafią zlokalizować. Ma jednak pewną słabość – piękne damy. Choć jego serce pozostaje oficjalnie wolne, w saloonie krążą plotki o licznych złamanych sercach. On sam twierdzi, że to tylko nieporozumienia techniczne.", "W miasteczku pilnuje, by żaden dług nie został zapomniany. Jej nazwisko pojawia się w rozmowach tych, którzy mają coś do ukrycia przed wierzycielami. Charakterystyczny tatuaż przy obojczyku sprawia, że trudno pomylić ją z kimkolwiek innym. Nie wiadomo, czy bardziej niebezpieczne są jej kontakty, czy pamięć do cudzych zobowiązań.", "Człowiek, który potrafi zrobić hałas większy niż strzelanina pod saloonem. Znany muzyk, którego rytmy rozbrzmiewają w całym miasteczku. Gdy Patryk siada za bębnami, nawet najbardziej ponury kowboj zaczyna podrygiwać. Podobno zna rytm każdej dobrej ucieczki.", "W jej laboratorium dzieją się rzeczy, których zwykli mieszkańcy saloonu nie są w stanie pojąć. Miesza, bada i eksperymentuje, a jej specjalnością są tajemnicze mikstury pachnące lepiej niż cały saloon. Niektórzy twierdzą, że potrafi zamienić zwykły wosk w prawdziwe złoto. Lepiej nie pytać, co jeszcze znajduje się w jej fiolkach.", "Buduje drogi, po których inni mogą uciekać przed szeryfem. Człowiek o niespożytej energii, zawsze gotowy do żartów i małych rozrób. Gdy w miasteczku coś się wali, Szymon najpierw sprawdza, czy da się to naprawić, a potem zastanawia się, czy przypadkiem sam nie miał z tym nic wspólnego.", "Współprowadzi z mężem mobilny interes, który serwuje jedzenie spragnionym i głodnym wędrowcom. Zna się na smakach, ale sama mięsa nie jada. Jej największą słabością są koty – podobno potrafi przerwać nawet najważniejsze spotkanie, jeśli gdzieś w pobliżu miauknie jakiś futrzasty mieszkaniec. Nie daj się zwieść jej łagodności.", "Przybył z Krakowa, by podbić gospodarczo Dziki Zachód. Prowadzi własne interesy, organizuje pojedynki strzeleckie i karmi głodnych wędrowców. Potrafi sprzedać pomysł, zanim ktokolwiek zdąży zapytać o cenę. Podobno ma więcej planów biznesowych niż mieszkańcy miasteczka koni.", "Zna ludzi, którzy znają ludzi. Zajmuje się karierami gwiazd, pilnuje ich interesów i wie, jak zrobić z przeciętnego kowboja prawdziwą sławę. W miasteczku ma sporo znajomości, a jej kontakty mogą otworzyć niemal każde drzwi. Nie każdy jednak cieszy się z tego, jak dobrze zna cudze sprawy."]
 const guests=`Klaudia|Postrach Urzędu Skarbowego
@@ -217,8 +217,13 @@ Julia|Łowczyni Talentów`.split('\n').map(s=>s.split('|'))
 const $=s=>document.querySelector(s),grid=$('#grid'),pad=i=>String(i+1).padStart(2,'0')
 const total=guests.length,main=$('main'),zoom=$('.zoom'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const progressKey='rodeo.order.v1',audio=$('#track')
-// Assign recordings by the two-digit card number, e.g. '01':'voice/01.mp3'.
-const recordings={}
+// Voice files have ~500 ms of pre-roll so play() stays inside the user gesture.
+const recordings={"01": "voice/01.m4a", "02": "voice/02.m4a", "03": "voice/03.m4a", "04": "voice/04.m4a", "05": "voice/05.m4a", "06": "voice/06.m4a", "07": "voice/07.m4a", "08": "voice/08.m4a", "10": "voice/10.m4a", "11": "voice/11.m4a", "12": "voice/12.m4a", "13": "voice/13.m4a", "14": "voice/14.m4a", "15": "voice/15.m4a", "16": "voice/16.m4a", "17": "voice/17.m4a", "19": "voice/19.m4a", "20": "voice/20.m4a", "21": "voice/21.m4a"}
+const greeting=new Audio('voice/welcome.m4a')
+greeting.preload='auto'
+function stopGreeting(){greeting.pause();greeting.currentTime=0}
+function playGreeting(){stopGreeting();greeting.play().catch(()=>{})}
+
 let unlocked=0,active=-1
 try{const n=Number(localStorage.getItem(progressKey));if(Number.isInteger(n)&&n>=0&&n<=total)unlocked=n}catch{}
 const slots=guests.map((_,i)=>{
@@ -244,6 +249,7 @@ function renderDeck(){
  try{localStorage.setItem(progressKey,unlocked)}catch{}
 }
 function silence(){
+ stopGreeting()
  audio.pause()
  if(audio.hasAttribute('src')){audio.removeAttribute('src');audio.load()}
  audio.hidden=true
@@ -262,7 +268,10 @@ function present(i){
  $('#advance').textContent=i===total-1?'Zakończ pokaz':i+1===unlocked?'Odkryj gościa nr '+pad(i+1)+' →':'Następna osoba →'
  silence()
  if(recordings[pad(i)]){
-  audio.src=recordings[pad(i)];audio.hidden=false;audio.play().catch(()=>{})
+  audio.src=recordings[pad(i)]
+  audio.setAttribute('aria-label','Nagranie – '+name+' – '+role)
+  audio.hidden=false
+  audio.play().catch(()=>{})
  }
  zoom.classList.remove('reveal')
  if(!zoom.open)zoom.showModal()
@@ -276,6 +285,7 @@ $('#open').onclick=()=>present(unlocked)
 $('.zoom .round').onclick=$('#return').onclick=()=>zoom.close()
 zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
 zoom.onclose=()=>{
+ if(zoom.open)return
  silence()
  const btn=slots[Math.min(active+1,unlocked,total-1)]
  btn?.focus({preventScroll:true})
@@ -393,6 +403,7 @@ async function approach(stamp){
  flight=requestAnimationFrame(tick)
 }
 function begin(){
+ stopGreeting()
  run++;main.inert=true;intro.hidden=false;entry.classList.remove("moving");entry.hidden=true
  void entry.offsetWidth;entry.hidden=false
  film.currentTime=0;delete duo.dataset.turn
@@ -403,7 +414,7 @@ function begin(){
 film.onplaying=()=>{if(intro.hidden){film.pause();return}pause.hidden=false;start.hidden=true;cancelAnimationFrame(frame);caption()}
 film.onpause=()=>{if(!intro.hidden&&!film.ended){cancelAnimationFrame(frame);pause.hidden=true;start.hidden=false;start.textContent='▶ Wznów'}}
 film.onerror=blocked
-film.onended=closeIntro
+film.onended=()=>{if(!intro.hidden){closeIntro();playGreeting()}}
 pause.onclick=()=>film.pause()
 start.onclick=play;skip.onclick=closeIntro;replay.onclick=begin
 document.addEventListener('keydown',e=>{
