@@ -157,15 +157,24 @@ body:has(#intro:not([hidden])){overflow:hidden}
 @media(prefers-reduced-motion:reduce){#entry{display:none!important}}
 </style>
 <style>
-body:has(#canyon:not([hidden])) main,#intro:has(#canyon:not([hidden]):not(.inside)) :is(#saloon,.badge,.dust),#intro:has(#canyon:not([hidden]):not(.inside)):after{visibility:hidden}
-#canyon{position:absolute;inset:0;z-index:7;overflow:hidden;background:#512715;pointer-events:none}
-#valley,#gate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#valley{transform:scale(1.12) translateX(4%)}
-#skytitle{position:absolute;top:3%;left:0;right:0;font:900 min(22vh,19vw)/1 Georgia;color:#fff4d8eb;letter-spacing:-.04em;text-shadow:0 2px 20px #85351f33}
-#canyon:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#280a0355)}
-@media(max-aspect-ratio:1/1){#skytitle{top:14%}}
+body:has(#canyon:not([hidden])) main{visibility:hidden}
+#canyon{position:absolute;inset:0;z-index:7;overflow:hidden;pointer-events:none}
+#facade{position:absolute;transform-origin:0 0;left:0;top:0;width:1672px;height:941px}
+#street{display:block;width:100%;height:100%;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--l) var(--t),var(--r) var(--t),var(--r) var(--b),var(--l) var(--b),var(--l) var(--t))}
+#hinges{position:absolute;perspective:340px;perspective-origin:50% 50%;overflow:hidden}
+.shutter{position:absolute;top:0;left:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
+.shutter:last-child{left:50%;transform-origin:100% 50%}
+.shutter img{width:205%;height:103%;position:absolute;left:-2%;top:-.5%}
+.shutter:last-child img{left:-103%}
+.shutter i{position:absolute;inset:0;overflow:hidden;clip-path:polygon(0 8%,10% 8%,16% 10%,23% 11.6%,32% 12%,41% 11%,55% 8%,76% 2.5%,86% 1%,100% 0,100% 100%,92% 100%,81% 97.7%,74% 97.5%,54% 99.7%,41% 99.5%,26% 97.9%,18% 98%,9% 100%,0 100%)}
+.shutter:last-child i{clip-path:polygon(0 0,14% 1%,24% 2.5%,45% 8%,59% 11%,68% 12%,77% 11.6%,84% 10%,90% 8%,100% 8%,100% 100%,91% 100%,82% 98%,74% 97.9%,59% 99.5%,46% 99.7%,26% 97.5%,19% 97.7%,8% 100%,0 100%)}
+.shutter:after{content:'';position:absolute;right:0;top:1%;width:5%;height:98%;background:linear-gradient(90deg,#371505,#9a5d2d,#452714);transform-origin:right;transform:rotateY(-90deg)}
+.shutter:last-child:after{right:auto;left:0;transform-origin:left;transform:rotateY(90deg)}
+#threshold{position:absolute;inset:0;background:radial-gradient(ellipse,#30130a,#0c0604);opacity:1}
+#facade .lantern{position:absolute;width:72px;height:72px;border-radius:100%;background:radial-gradient(#fff4a777,#ff81092e 38%,transparent 71%);mix-blend-mode:screen;animation:flicker 1.4s ease-in-out infinite alternate}
+@keyframes flicker{0%,62%{opacity:.55}40%,100%{opacity:.95}}
+#canyon:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#280a033a)}
 </style>
-<script src="scene.js"></script>
 <section id="intro" aria-label="Powitanie w saloonie">
 <div id="saloon">
 <h2>RODEO</h2>
@@ -173,7 +182,7 @@ body:has(#canyon:not([hidden])) main,#intro:has(#canyon:not([hidden]):not(.insid
 <div id="speech"><span id="who">Marlena &amp; Klaudia</span><p id="words">Witajcie na Dzikim Zachodzie!</p><button id="start" hidden>▶ Odtwórz z dźwiękiem</button></div>
 </div>
 <span class="badge" aria-hidden="true">✪</span><span class="badge right" aria-hidden="true">✪</span>
-<div id="canyon" aria-hidden="true" hidden><img id="valley" src="desert.webp" alt="" fetchpriority="high"><span id="skytitle">RODEO</span><img hidden id="still" src="welcome.webp" alt=""><canvas id="gate"></canvas></div>
+<div id="canyon" hidden aria-hidden="true"><div id="threshold"></div><div id="facade"><img id="street" fetchpriority="high" alt=""><i class="lantern"></i><i class="lantern"></i><div id="hinges"><div class="shutter"><i><img id="oak" src="oak.webp" alt=""></i></div><div class="shutter"><i><img src="oak.webp" alt=""></i></div></div></div></div>
 <div id="entry" aria-hidden="true"><div class="timber"></div><b>SALOON</b><div id="doorway"><div class="leaf"><i></i></div><div class="leaf right"><i></i></div></div></div>
 <button id="skip">Pomiń intro →</button><button id="pause" hidden>Ⅱ Pauza</button>
 </section>
@@ -338,46 +347,61 @@ async function play(){
  start.hidden=true
  try{await film.play()}catch(e){if(id===run)blocked()}
 }
-const gate=$('#gate'),canyon=$('#canyon'),still=$('#still')
-let renderGate,flight
-function setupGate(){
- if(!renderGate){
-  const k=Math.min(devicePixelRatio,1440/innerWidth,1300/innerHeight)
-  renderGate=window.shoot(gate,Math.round(innerWidth*k),Math.round(innerHeight*k))
- }
-}
+const canyon=$('#canyon'),house=$('#facade'),street=$('#street'),hinges=$('#hinges'),shade=$('#threshold'),panels=Array.from(hinges.children)
+let flight
+const ease=x=>{x=Math.max(0,Math.min(x,1));return x*x*(3-2*x)}
+const mix=(x,y,n)=>x+(y-x)*n
 async function approach(stamp){
  if(reduce){play();return}
- function fallback(){
+ entry.hidden=true;canyon.hidden=false;canyon.style.opacity=1;shade.style.opacity=1
+ const portrait=innerWidth/innerHeight<1.04
+ const [w,h,l,r,a,b]=portrait?[941,1672,398,545,973,1160]:[1672,941,741,928,548,785]
+ const x=(l+r)/2,y=(a+b)/2,d=r-l
+ house.style.cssText='width:'+w+'px;height:'+h+'px;--l:'+l+'px;--r:'+r+'px;--t:'+a+'px;--b:'+b+'px'
+ hinges.style.cssText='left:'+(l-1)+'px;top:'+(y-d*.49)+'px;width:'+(d+2)+'px;height:'+d+'px;perspective:'+d*1.35+'px'
+ house.querySelectorAll('.lantern').forEach((el,i)=>{
+  el.style.left=x-36+(i?1:-1)*(portrait?109:138)+'px';el.style.top=(portrait?978:564)+'px'
+ })
+ street.src=portrait?'frontier-tall.webp':'frontier.webp'
+ function position(t){
+  const W=innerWidth,H=innerHeight
+  const base=Math.max(W/w,H/h)
+  const near=Math.max(base,Math.min(.78*H,.79*W)/d)
+  const end=Math.max(near*1.35,W/d*1.2,H/(b-a)*1.12)
+  const f=ease((t-.05)/.65),g=ease((t-.65)/.35)
+  const scale=base*Math.pow(near/base,f)*Math.pow(end/near,g)
+  const px=Math.min(0,Math.max(W-w*scale,W/2-x*scale))
+  const py=Math.min(0,Math.max(H-h*scale,H/2-mix(portrait?h*.53:h*.5,y,ease(t/.54))*scale))
+  house.style.transform='translate3d('+px+'px,'+py+'px,0) scale('+scale+')'
+  const open=ease((t-.58)/.27)
+  panels.forEach((p,i)=>{
+   let angle=98*ease((t-.58-i*.014)/.25)-8*ease((t-.83)/.10)
+   p.style.transform='rotateY('+(i?-angle:angle)+'deg)'
+   p.firstChild.style.filter='brightness('+(1-.46*open)+')'
+  })
+  shade.style.opacity=1-ease((t-.61)/.33)
+  canyon.style.opacity=1-ease((t-.94)/.06)
+ }
+ position(0)
+ try{
+  await Promise.all([street.decode(),$('#oak').decode()])
+ }catch{
   if(run!==stamp)return
   canyon.hidden=true;entry.hidden=false;entry.classList.add('moving')
-  timer=setTimeout(play,2450)
+  timer=setTimeout(play,2450);return
  }
- try{
-  if(!window.shoot||gate.dataset.lost)return fallback()
-  entry.hidden=true;canyon.classList.remove("inside");canyon.hidden=false;canyon.style.opacity=1
-  const ready=Promise.all([still.decode(),$('#valley').decode()]).then(()=>true)
-  if(!await Promise.race([ready,new Promise(resolve=>setTimeout(()=>resolve(false),4000))]))return fallback()
-  if(stamp!==run)return
-  setupGate()
-  let zero
-  const tick=now=>{
-   if(run!==stamp)return
-   if(gate.dataset.lost)return fallback()
-   const first=zero===undefined;if(first)zero=now
-   const t=Math.max(0,Math.min(1,(now-zero)/4650))
-   try{renderGate(t)}catch{return fallback()}if(first)zero=performance.now()
-   $('#valley').style.transform='scale('+(1.12+t*.16)+') translateX('+(4-t*10)+'%)'
-   $('#skytitle').style.opacity=Math.max(0,1-t*3.1)
-   canyon.classList.toggle('inside',t>.79);canyon.style.opacity=Math.min(1,(1-t)/.125)
-   if(t<1)flight=requestAnimationFrame(tick)
-   else{canyon.hidden=true;play()}
-  }
-  flight=requestAnimationFrame(tick)
- }catch{fallback()}
+ if(run!==stamp)return
+ let zero
+ const tick=now=>{
+  if(run!==stamp)return
+  zero??=now
+  const t=Math.min(1,(now-zero)/4950)
+  position(t)
+  if(t<1)flight=requestAnimationFrame(tick)
+  else{canyon.hidden=true;play()}
+ }
+ flight=requestAnimationFrame(tick)
 }
-gate.addEventListener('webglcontextlost',()=>gate.dataset.lost='1')
-
 function begin(){
  run++;main.inert=true;intro.hidden=false;entry.classList.remove("moving");entry.hidden=true
  void entry.offsetWidth;entry.hidden=false
