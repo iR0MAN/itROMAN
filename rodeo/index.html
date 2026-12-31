@@ -249,7 +249,7 @@ body:has(#canyon:not([hidden])) main{visibility:hidden}
 <div class="caseHead"><button class="reset" id="backDeck">← Karty</button><div><small>★ &nbsp; BIURO SZERYFA &nbsp; ★</small><h2 id="caseTitle">Tablica śledztwa</h2></div><div><button class="reset" id="undoMove">↶ Cofnij</button> <button class="reset" id="clearCase">Wyczyść</button></div></div>
 <div class="tables">
 <section data-group="0"><h3>Do sprawdzenia <b></b></h3><div class="pile"></div></section>
-<section data-group="1"><h3>♠ &nbsp;Podejrzani <b></b></h3><div class="pile"></div></section>
+<section data-group="1"><h3>♠ &nbsp;Podejrzani <b></b></h3><div class="pile"></div><button hidden class="cta" id="revealTruth">Ujawnij prawdę</button></section>
 <section data-group="2"><h3>✓ &nbsp;Niewinni <b></b></h3><div class="pile"></div></section>
 </div>
 <div class="hint" aria-live="polite">Przeciągnij kartę do wybranej grupy lub kliknij ją, żeby zobaczyć szczegóły.</div>
@@ -309,6 +309,49 @@ body:has(#casefile[open]){overflow:hidden}
 @media(max-height:550px){.caseHead small,.hint{display:none}.tables h3{font-size:15px}.portrait{height:85px;max-width:75px}.desk{gap:4px}.caseHead button{padding:6px}}
 @media(prefers-reduced-motion:reduce){.tables .portrait,.desk{animation:none!important}}
 .caseScroll:not([hidden]){display:inline-flex;margin-left:5px;gap:4px}.caseScroll button{border:1px solid currentColor;border-radius:20px;font:700 16px Arial;width:26px;height:26px}.ghost i{background-size:140% auto}@media(max-width:500px){.tables h3{font-size:14px}.tables h3:has(.caseScroll:not([hidden])){font-size:12px}.caseScroll button{width:22px;height:23px}.tables b{padding:3px 4px}.caseScroll{margin-left:2px!important}}
+</style>
+
+<dialog id="truth" aria-label="Rozwiązanie zagadki">
+<div id="evidence" aria-hidden="true"></div>
+<img id="narrator" src="host.webp" alt="Marlena">
+<div id="answer">
+<small>★ &nbsp; MARLENA &nbsp; ★</small>
+<p id="truthWords" aria-live="polite"></p>
+</div>
+<div id="truthTools">
+<audio controls id="solution" preload="none" src="ending/truth.m4a" aria-label="Rozwiązanie zagadki"></audio>
+<button class="reset" id="repeatTruth" hidden>Odtwórz ponownie</button>
+<button class="reset" id="closeTruth">Wróć do tablicy</button>
+</div>
+</dialog>
+<style>
+#revealTruth{margin:0 auto 1.1vh;flex:none;padding:9px 23px;font:bold clamp(14px,1.9vh,22px) Georgia;animation:appear .32s both}
+#truth{margin:0;padding:0;width:100%;height:100dvh;max-height:none;max-width:none;overflow:hidden;border-radius:0;background:#130b06 url(bar.webp) center/cover;color:#ffedc7}
+#truth:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0f060440,#0c0503bb),linear-gradient(transparent 55%,#0a0402e6)}
+#evidence{position:absolute;inset:3% 3% 32% 35%}
+#evidence img{position:absolute;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .55s;filter:drop-shadow(0 10px 24px #100703)}
+#evidence img.current{opacity:1}
+#narrator{position:absolute;height:94%;left:17%;bottom:0;animation:arrive 1s both;pointer-events:none;filter:drop-shadow(0 0 16px #f7a94c25)}
+#answer{position:absolute;bottom:10%;left:33%;right:4%;border:3px double #ab742e;border-radius:12px;padding:1.9vh 3%;background:radial-gradient(#fff4d2,#efc582);color:#381909;text-align:center;box-shadow:0 12px 30px #120604a1}
+#answer small{font:bold clamp(11px,1.7vh,20px) Georgia;letter-spacing:.18em;color:#843c20}
+#truthWords{font:bold clamp(16px,min(2vw,3.2vh),42px)/1.22 Georgia;text-wrap:balance;margin:.6vh 0 0;min-height:3.66em;display:grid;align-items:center}
+#truthTools{display:flex;position:absolute;bottom:1.7%;right:4%;left:33%;align-items:center;justify-content:center;gap:12px}
+#truthTools button{background:#180e09db;padding:8px 14px}
+#solution{width:min(46%,340px);height:36px}
+html:not(.showAudio) #solution,#truthTools [hidden],#revealTruth[hidden],#answer[hidden]{display:none}
+@media(max-aspect-ratio:1/1){
+ #evidence{inset:3% 3% 55%}
+ #narrator{height:auto;max-height:53%;width:48%;object-fit:contain;object-position:bottom;left:19%;bottom:6%}
+ #answer{left:36%;right:2%;bottom:11%;padding:16px 3%}
+ #truthWords{font-size:clamp(15px,3.9vw,24px);min-height:8.54em}
+ #truthTools{left:1%;right:1%;gap:5px}
+ #truthTools button{font-size:12px;padding:8px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #evidence{bottom:42%}#answer{bottom:14%;padding:4px 2%}#truthWords{font-size:14px}
+ #truthTools button{font-size:12px;padding:6px}#solution{height:30px}
+}
+@media(prefers-reduced-motion:reduce){#narrator{animation:none;transform:translateX(-50%)}#evidence img{transition:none}}
 </style>
 
 <script>
@@ -566,7 +609,60 @@ const cards=groups.map((_,i)=>{
  }
  return btn
 })
+const reveal=$('#revealTruth'),truth=$('#truth'),solution=$('#solution'),again=$('#repeatTruth')
+const phrases=[[1.35, "Niezły trop!"], [2.9, "Ale czy jest to rozwiązanie zagadki?"], [6.55, "Morderstwo w Kołłątajewie."], [8.75, "Ostateczna prawda."], [11.25, "Kołłątajew. Miasteczko, które na pierwszy rzut oka wydawało się spokojne."], [17.2, "Ale jak pokazało śledztwo, za niejednym uśmiechem kryła się tajemnica,"], [21.1, "a niejedna osoba miała coś za uszami."], [25.5, "W trakcie dochodzenia ujawniono naprawdę zaskakujące fakty."], [30.0, "Okazało się, że Marlena wymieniała z Mikołajem dość osobliwe spojrzenia."], [36.25, "Trudno powiedzieć, co dokładnie oznaczały, ale…"], [39.5, "czy Artur nie powinien zacząć zadawać pytań?"], [43.25, "Roland natomiast regularnie wpłacał haracze Rafałowi."], [47.5, "Jak twierdzą mieszkańcy miasteczka, w ostatnim czasie"], [50.7, "otwarto obwoźny biznes dostarczający lody mieszkańcom i wędrowcom."], [55.9, "Podobno na szyldzie widniała nazwa „Golfowe Lody”."], [61.1, "Lody prosto z trasy."], [64.3, "Mikołaj również nie próżnował."], [66.7, "Otaczał się pięknymi kobietami, które najwyraźniej nie szczędziły mu zainteresowania."], [73.1, "Sandra i Klaudia zdawały się wyjątkowo dobrze odnajdywać w jego towarzystwie."], [78.8, "Ciekawe tylko, czy ich mężowie wiedzą,"], [83.35, "jak wiele się tam dzieje."], [86.8, "Adam z kolei coraz skuteczniej przekonywał mieszkańców do swoich wynalazków."], [92.7, "Kasia, Karolina i Alex dali się wciągnąć w jego pomysły."], [97.4, "Ostatnio opowiadał nawet o latających powozach, które nazywa dronami"], [102.2, "i które w przyszłości mają same wiedzieć, dokąd lecieć."], [106.2, "Bzdura!"], [108.0, "Szymon ujawnił natomiast swoje zamiłowanie do kocich przebieranek."], [114.0, "Jak się okazuje, Sandra, Laura i Julka mają słabość do słodkich kotków,"], [119.0, "więc najwyraźniej znalazł swoje odpowiednie grono."], [124.2, "Udało się również rozwiązać zagadkę znikających przekąsek z salonu."], [129.6, "Za wszystkie puste miski odpowiadał…"], [132.0, "Artur!"], [133.9, "Jednak wśród tych wszystkich plotek i osobliwych odkryć"], [137.8, "pojawił się trop znacznie poważniejszy."], [141.2, "Jedno ze zdjęć zwróciło szczególną uwagę śledczych."], [145.4, "Julia i Stachu."], [148.2, "Stoją bardzo blisko siebie, rozmawiają,"], [151.3, "a ich spojrzenia mogą sugerować, że łączyło ich coś więcej."], [155.5, "Czy rzeczywiście był to romans?"], [158.2, "A może za tym spotkaniem kryło się coś zupełnie innego?"], [163.1, "Wkrótce okazało się, że Julia odkryła znacznie poważniejszą tajemnicę."], [168.6, "Stachu, który odpowiadał za branie pieniędzy od mieszkańców,"], [172.6, "od dłuższego czasu prowadził nieuczciwe rozliczenia."], [177.6, "W każdej kolejnej puli pieniędzy czegoś brakowało."], [181.4, "Z pozoru niewielkie kwoty."], [185.1, "Ale mieszkańcy nie mieli pojęcia, kto ich oszukuje."], [191.9, "Julia zaczęła łączyć fakty."], [194.0, "Chciała rozliczyć Stacha z jego machlojek"], [197.3, "i ujawnić, co naprawdę działo się z pieniędzmi mieszkańców."], [201.5, "I właśnie wtedy poznajemy prawdziwy przebieg zdarzeń."], [205.9, "To nie Stachu oddał śmiertelny strzał."], [209.37, "Zrobiła to Karolina."], [211.95, "Kierowana zazdrością i przekonana o bliskiej relacji Stacha i Julii,"], [217.17, "postanowiła pozbyć się swojej rywalki."], [220.5, "Nie wiedziała jednak, że cała historia wyglądała zupełnie inaczej,"], [224.65, "niż sobie wyobrażała."], [227.9, "Julia nie była kochanką Stacha."], [230.5, "Była osobą, która chciała ujawnić jego oszustwa."], [234.35, "Karolina zabiła Julię z zazdrości,"], [236.7, "nie znając prawdziwego powodu ich spotkania."], [240.2, "Ot tak, w Kołłątajewie wyszło na jaw,"], [243.1, "że prawdziwy morderca przez cały czas znajdował się wśród mieszkańców."], [248.5, "Szeryfie Piotrze, zagadka rozwiązana!"], [251.95, "A mieszkańcy Kołłątajewa?"], [255.06, "Cóż…"], [256.2, "Po tym wszystkim chyba już nigdy nie spojrzą na siebie tak samo."]]
+const cuts=[[0,0],[30,1],[43.25,2],[64.3,3],[79.9,4],[86.8,5],[108,6],[131.95,7],[134,0],[141.2,8],[209.37,4],[227.9,8],[234.35,4],[240.2,0]]
+const slides=[]
+let opening,tracking,started=false
+function syncTruth(){
+ if(!truth.open||!started)return
+ const t=solution.currentTime+1.18
+ const words=phrases.findLast(c=>c[0]<=t)?.[1]||''
+ $('#answer').hidden=!words
+ if($('#truthWords').textContent!==words)$('#truthWords').textContent=words
+ const pic=cuts.findLast(c=>c[0]<=t)[1]
+ slides.forEach((s,i)=>s.classList.toggle('current',i+1===pic))
+}
+function runTruth(){
+ syncTruth()
+ if(!solution.paused&&truth.open)tracking=requestAnimationFrame(runTruth)
+}
+solution.onplaying=()=>{
+ if(!truth.open){solution.pause();return}
+ started=true;again.hidden=true
+ cancelAnimationFrame(tracking);runTruth()
+}
+solution.ontimeupdate=solution.onseeked=syncTruth
+solution.onended=()=>{again.hidden=false}
+function startTruth(){
+ if(!truth.open)return
+ solution.play().catch(e=>{if(truth.open){blockedAudio(e);again.hidden=false}})
+}
+again.onclick=()=>{if(solution.ended)solution.currentTime=0;startTruth()}
+reveal.onclick=()=>{
+ if(!groups.includes(1)||truth.open)return
+ started=false
+ again.hidden=$('#answer').hidden=true
+ if(!slides.length)for(let i=1;i<=8;i++){
+  const img=new Image()
+  img.src='ending/'+i+'.webp'
+  $('#evidence').append(img)
+  slides.push(img)
+ }
+ slides.forEach(s=>s.classList.remove('current'))
+ solution.preload='auto'
+ solution.currentTime=0
+ truth.showModal()
+ opening=setTimeout(startTruth,2000)
+}
+$('#closeTruth').onclick=()=>truth.close()
+truth.onclose=()=>{
+ clearTimeout(opening);cancelAnimationFrame(tracking)
+ started=false;solution.pause()
+}
+
 function draw(){
+ reveal.hidden=!groups.includes(1)
  cards.forEach((card,i)=>{if(card.parentElement!==piles[groups[i]])piles[groups[i]].append(card)})
  piles.forEach(p=>p.parentElement.querySelector('b').textContent=p.childElementCount)
  undo.disabled=!historyMoves.length
