@@ -312,7 +312,7 @@ body:has(#casefile[open]){overflow:hidden}
 </style>
 
 <dialog id="truth" aria-label="Rozwiązanie zagadki">
-<div id="evidence" aria-hidden="true"><canvas id="cheers" width="1200" height="700" hidden style="position:absolute;width:100%;height:100%;object-fit:contain;z-index:1"></canvas></div>
+<div id="evidence" aria-hidden="true"><video id="cheers" muted playsinline disablepictureinpicture preload="none" aria-hidden="true" hidden src="ending/toast.mp4"></video></div>
 <img id="narrator" src="host.webp" alt="Marlena">
 <div id="answer">
 <small>★ &nbsp; MARLENA &nbsp; ★</small>
@@ -329,6 +329,9 @@ body:has(#casefile[open]){overflow:hidden}
 #truth{margin:0;padding:0;width:100%;height:100dvh;max-height:none;max-width:none;overflow:hidden;border-radius:0;background:#130b06 url(bar.webp) center/cover;color:#ffedc7}
 #truth:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0f060440,#0c0503bb),linear-gradient(transparent 55%,#0a0402e6)}
 #evidence{position:absolute;inset:3% 3% 32% 35%}
+#truth::backdrop,#casefile::backdrop{backdrop-filter:none}
+body:has(#truth[open]) :is(main,#casefile) *{animation-play-state:paused!important}
+#cheers{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none;mix-blend-mode:screen;z-index:1}
 #evidence img{position:absolute;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .55s;filter:drop-shadow(0 10px 24px #100703)}
 #evidence img.current{opacity:1}
 #narrator{position:absolute;height:94%;left:17%;bottom:0;animation:arrive 1s both;pointer-events:none;filter:drop-shadow(0 0 16px #f7a94c25)}
@@ -614,7 +617,7 @@ const phrases=[[1.35, "Niezły trop!"], [2.9, "Ale czy jest to rozwiązanie zaga
 const cuts=[[0,0],[12.6,10],[30,1],[43.25,2],[64.3,3],[86.8,5],[108,6],[131.95,7],[134,0],[141.2,8],[209.37,9],[227.9,8],[234.35,0],[240.2,0]]
 const slides=[]
 let opening,tracking,started=false
-const sparks=$('#cheers'),brush=sparks.getContext('2d'),mug=new Image()
+const sparks=$('#cheers')
 let glass,previous=-1
 function clink(){
  if(!glass||glass.state!=='running'||solution.muted)return
@@ -629,64 +632,41 @@ function clink(){
 }
 function toast(time){
  const t=time-248.25
- if(previous<.9&&previous>.35&&t>=.9&&t<1.12&&!solution.seeking&&!solution.paused)clink()
+ if(t<0||t>=5.6){
+  if(!sparks.hidden){sparks.pause();sparks.hidden=true}
+  previous=-1
+  return
+ }
+ const entering=sparks.hidden
+ if(entering)sparks.hidden=false
+ if(previous<.9&&previous>.35&&t>=.9&&t<1.2&&!solution.seeking&&!solution.paused)clink()
  previous=t
- sparks.hidden=t<0||t>=5.6
- if(sparks.hidden)return
- const c=brush,w=1200,h=700
- c.clearRect(0,0,w,h)
- const age=reduce?1.05:t
- const fade=Math.min(1,age*4,(5.6-age)*1.6)
- c.save()
- c.globalCompositeOperation='lighter';c.shadowBlur=7
- for(const [start,x,y,size,color] of [[.26,248,214,220,'#ffb643'],[.56,925,235,237,'#ff673a'],[.9,600,209,272,'#ffdb7c'],[1.65,167,348,180,'#ffae43'],[2.15,986,304,226,'#ffda82'],[2.85,370,181,203,'#ff7e42'],[3.46,798,192,218,'#ffcf64']]){
-  c.shadowColor=color;const a=age-start
-  if(a<0||a>2.12)continue
-  const glow=c.createRadialGradient(x,y,0,x,y,size)
-  glow.addColorStop(0,color);glow.addColorStop(1,'transparent')
-  c.globalAlpha=fade*.42*Math.exp(-a*3);c.fillStyle=glow;c.fillRect(x-size,y-size,size*2,size*2)
-  for(let i=0;i<96;i++){
-   const angle=i*2.39996,r=size*(.73+.26*Math.cos(i*44.17)),dx=r*Math.sin(angle),dy=r*Math.cos(angle)
-   const life=1.65+.46*Math.sin(i*54)
-   if(a>life)continue
-   c.globalAlpha=fade*(1-a/life)*(.8+.2*Math.cos(i*43+a*22))
-   c.strokeStyle=i%3?color:'#fff5cc';c.lineWidth=i%4?3.5:5;c.lineCap='round'
-   c.beginPath()
-   for(let j=0;j<2;j++){
-    const u=Math.max(0,a-(1-j)*.135),f=1-Math.exp(-u*2.7)
-    c.lineTo(x+dx*f,y+dy*f+74*u*u)
-   }
-   c.stroke()
-  }
- }
- c.restore()
- const u=Math.min(1,age/.9),v=Math.max(0,age-.9),bounce=(1-Math.exp(-v*5))*(1+.28*Math.sin(v*9)*Math.exp(-v*2))
- for(const sign of [-1,1]){
-  c.save()
-  c.globalAlpha=fade
-  c.translate(600+sign*(290*(1-u*u)+54*bounce),222+240*(1-u)**2+48*bounce+Math.max(0,age-4.8)**2*180)
-  c.scale(-sign,1)
-  c.rotate(-.08+.39*u-.2*bounce)
-  if(mug.naturalWidth)c.drawImage(mug,-.816*395,-.15*395,395,395)
-  c.restore()
- }
- if(v>0&&v<.85){
-  c.fillStyle='#ffedb9'
-  for(let i=0;i<30;i++){
-   c.beginPath();c.arc(600+Math.sin(i*75)*v*256,215-v*(160+150*Math.sin(i*5))+375*v*v,4*(1-v),0,Math.PI*2);c.fill()
-  }
+ const target=reduce?1.05:t
+ if(!sparks.seeking&&Math.abs(sparks.currentTime-target)>((entering||solution.seeking||solution.paused) ? .06 : .5))
+  sparks.currentTime=target
+ if(reduce||solution.paused||solution.seeking||solution.readyState<3){
+  if(!sparks.paused)sparks.pause()
+ }else if(sparks.paused&&!sparks.ended){
+  sparks.playbackRate=solution.playbackRate
+  sparks.play().catch(()=>{})
  }
 }
-
+solution.onratechange=()=>{sparks.playbackRate=solution.playbackRate}
+solution.onwaiting=solution.onpause=solution.onseeking=()=>sparks.pause()
+let lastPic=-1
 function syncTruth(){
  if(truth.open&&started)toast(solution.currentTime)
  if(!truth.open||!started)return
  const t=solution.currentTime+1.18
  const words=phrases.findLast(c=>c[0]<=t)?.[1]||''
- $('#answer').hidden=!words
+ if($('#answer').hidden!==!words)$('#answer').hidden=!words
  if($('#truthWords').textContent!==words)$('#truthWords').textContent=words
  const pic=cuts.findLast(c=>c[0]<=t)[1]
- slides.forEach((s,i)=>s.classList.toggle('current',i+1===pic))
+ if(lastPic!==pic){
+  slides[lastPic-1]?.classList.remove('current')
+  slides[pic-1]?.classList.add('current')
+  lastPic=pic
+ }
 }
 function runTruth(){
  syncTruth()
@@ -708,7 +688,8 @@ reveal.onclick=()=>{
  if(!groups.includes(1)||truth.open)return
  started=false
  sparks.hidden=true;previous=-1
- if(!mug.src)mug.src='ending/mug.webp'
+ lastPic=-1
+ if(sparks.preload!=='auto'){sparks.preload='auto';sparks.load()}
  try{glass??=new AudioContext();glass.resume().catch(()=>{})}catch{}
  again.hidden=$('#answer').hidden=true
  if(!slides.length)for(const i of new Set(cuts.map(c=>c[1]).filter(Boolean))){
@@ -723,10 +704,10 @@ reveal.onclick=()=>{
  truth.showModal()
  opening=setTimeout(startTruth,2000)
 }
-$('#closeTruth').onclick=()=>truth.close()
+$('#closeTruth').onclick=()=>{sparks.pause();solution.pause();truth.close()}
 truth.onclose=()=>{
  clearTimeout(opening);cancelAnimationFrame(tracking)
- started=false;solution.pause()
+ started=false;solution.pause();sparks.pause();sparks.hidden=true
 }
 
 function draw(){
