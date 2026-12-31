@@ -218,7 +218,7 @@ const $=s=>document.querySelector(s),grid=$('#grid'),pad=i=>String(i+1).padStart
 const total=guests.length,main=$('main'),zoom=$('.zoom'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const progressKey='rodeo.order.v1',audio=$('#track')
 // Voice files have ~500 ms of pre-roll so play() stays inside the user gesture.
-const recordings={"01": "voice/01.m4a", "02": "voice/02.m4a", "03": "voice/03.m4a", "04": "voice/04.m4a", "05": "voice/05.m4a", "06": "voice/06.m4a", "07": "voice/07.m4a", "08": "voice/08.m4a", "10": "voice/10.m4a", "11": "voice/11.m4a", "12": "voice/12.m4a", "13": "voice/13.m4a", "14": "voice/14.m4a", "15": "voice/15.m4a", "16": "voice/16.m4a", "17": "voice/17.m4a", "19": "voice/19.m4a", "20": "voice/20.m4a", "21": "voice/21.m4a"}
+const recordings={"01": "voice/01.m4a", "02": "voice/02.m4a", "03": "voice/03.m4a", "04": "voice/04.m4a", "05": "voice/05.m4a", "06": "voice/06.m4a", "07": "voice/07.m4a", "08": "voice/08.m4a", "09": "voice/09.m4a", "10": "voice/10.m4a", "11": "voice/11.m4a", "12": "voice/12.m4a", "13": "voice/13.m4a", "14": "voice/14.m4a", "15": "voice/15.m4a", "16": "voice/16.m4a", "17": "voice/17.m4a", "18": "voice/18.m4a", "19": "voice/19.m4a", "20": "voice/20.m4a", "21": "voice/21.m4a"}
 const greeting=new Audio('voice/welcome.m4a')
 greeting.preload='auto'
 function stopGreeting(){greeting.pause();greeting.currentTime=0}
