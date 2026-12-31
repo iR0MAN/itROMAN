@@ -10,55 +10,9 @@
 body{margin:0;color:var(--cream);font:700 15px Arial,sans-serif;background:var(--dark)}
 button{cursor:pointer;border:none;color:inherit;background:none;font:inherit;padding:0}
 button:focus-visible{outline:3px solid white;outline-offset:4px}
-main{position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:570px;touch-action:pan-y;user-select:none;background:radial-gradient(ellipse at 50% 53%,var(--light),var(--mid) 56%,var(--dark))}
-#fade{position:absolute;inset:0;pointer-events:none;z-index:-3}
-main:after{content:'';z-index:45;position:absolute;inset:0;pointer-events:none;opacity:.105;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
-
-.rings{position:absolute;width:min(99vw,118vh);aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:100%;background:repeating-radial-gradient(circle,transparent 0 calc(10% - 1px),#ffe1bd38 10%,transparent calc(10% + 1px));z-index:-1}
-header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
-header,footer{position:absolute;left:4%;right:4%;z-index:24}
-header{top:3%;height:44px}
-.brand{font:900 23px Georgia;letter-spacing:-.04em}
-.brand span{display:inline-grid;place-items:center;border:1px solid;border-radius:50%;width:40px;height:40px;margin-right:9px;font-size:24px}
-.host,small,.pill,.action{font:bold 12px Arial;letter-spacing:.13em;text-transform:uppercase}
-.host{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
-.pill,.action{border:1px solid #fff0d487;border-radius:32px;padding:13px 20px;letter-spacing:.06em}
-.round{width:44px;height:44px;display:grid;place-items:center;border:1px solid #fff0d48a;border-radius:50%;font:26px Arial}
-.round:hover,.pill:hover{background:#fff0d42b}
-.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2}
-h1{position:absolute;top:11.5%;left:50%;margin:0;width:95%;transform:translateX(-50%);height:22%;text-align:center;z-index:0}
-h1 svg{height:100%;width:100%;overflow:visible;filter:drop-shadow(0 5px 0 #62151247)}
-h1 text{font:1000 200px Georgia,serif;letter-spacing:0;fill:var(--cream);stroke:var(--cream);stroke-width:3}
-#stage{z-index:3;position:absolute;inset:0;perspective:1600px;pointer-events:none}
-.track{position:absolute;top:53%;left:50%;width:min(87vw,142vh);height:24%;background:radial-gradient(ellipse,#75321e,#30160f 75%);border:3px solid #3c180c;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 6px #b9733a,0 13px #2c120e,0 32px 32px #420d0b6b,inset 0 0 0 3px #bf8956;z-index:1}
-.track:after{content:'';position:absolute;inset:5% 2%;border:2px dashed #e6b78199;border-radius:50%}
-.card{position:absolute;top:52%;left:50%;height:min(44%,28vw);aspect-ratio:2/3;transform:translate(-50%,-50%) translateX(var(--x)) translateY(var(--y)) rotateY(var(--tilt)) rotate(var(--angle)) scale(var(--size));transition:transform .75s cubic-bezier(.21,.72,.2,1),filter .65s,opacity .45s;filter:brightness(var(--bright)) drop-shadow(0 15px 11px #250b0a88);pointer-events:auto}
-.card img{width:100%;height:100%;display:block;border-radius:2%;transition:transform .3s}
-.card:hover img{transform:translateY(-3%)}
-.card[aria-current=true] img{animation:hovering 5s ease-in-out infinite}
-@keyframes hovering{50%{transform:translateY(-2%) rotate(1deg)}}
-.dec{position:absolute;z-index:14;pointer-events:none;opacity:.8;animation:float 7s ease-in-out infinite alternate;filter:brightness(0) invert(93%) sepia(24%)}
-@keyframes float{from{transform:translateY(-6px) rotate(-12deg)}to{transform:translateY(12px) rotate(9deg)}}
-.ball{width:min(8vw,13vh);left:4%;top:20%}.boots{width:min(10vw,16vh);right:6%;top:62%;animation-delay:-4s}
-.spark{position:absolute;font:normal min(4vw,6vh) Georgia;color:#ffdf98;z-index:13;pointer-events:none;animation:float 4s infinite alternate}
-.a{top:22%;right:8%}.b{top:68%;left:26%;animation-delay:-2s;font-size:28px}.c{top:37%;left:36%;font-size:30px}.d{right:33%;top:62%;animation-delay:-3s}
-.copy{position:absolute;left:4%;bottom:13%;max-width:31%;z-index:16;pointer-events:none;text-shadow:0 2px 6px #67171933}
-h2{font:bold clamp(25px,3.1vw,54px)/1.02 Georgia;margin:9px 0 0;letter-spacing:-.035em;text-wrap:balance}
-footer{bottom:4%}
-.action{background:var(--cream);color:#441911;border:0;padding:16px 24px;display:flex;align-items:center;gap:10px}
-.action:hover{background:white;transform:translateY(-2px)}
-.controls{position:absolute;left:50%;transform:translateX(-50%)}
-#counter{font:normal 23px Georgia;min-width:94px;text-align:center}
-#counter span{opacity:.7;font-size:16px}
-#progress{display:block;height:2px;background:#fff3;margin-top:8px}#bar{display:block;height:100%;background:var(--cream);transition:width .5s}
 dialog{color:var(--ink);background:var(--cream);border:none;border-radius:20px;max-width:94vw;width:870px;max-height:90svh;padding:24px}
 dialog::backdrop{background:#240a0ddd;backdrop-filter:blur(7px)}
 dialog .round,dialog .pill{border-color:#42171366}
-#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin:20px 0}
-#grid button{position:relative;aspect-ratio:2/3;background:#efa966;border:3px double #672413;border-radius:5px;font:bold 26px Georgia}
-#grid button:hover{transform:translateY(-3px)}
-#grid img{position:absolute;inset:0;width:100%;height:100%}
-
 .zoom{background:transparent;color:var(--cream);width:min(1180px,96vw);max-width:96vw;max-height:97dvh;padding:0 2vw 3vh;overscroll-behavior:contain}
 .zoom::backdrop{background:#20080bf2;backdrop-filter:blur(10px)}
 .zoom .round{margin-left:auto;border-color:#fff9;position:sticky;top:2px;z-index:2;background:#35151b}
@@ -84,22 +38,67 @@ body:has(.zoom[open]) main *{animation-play-state:paused}
 .zoom img{position:sticky;top:8vh}
 .zoom p{font-size:16px}
 }
-@media(max-aspect-ratio:11/10){
-.host{display:none}.card{height:min(40%,57vw);top:45%}.track{top:46%;width:130%;height:17%}
-h1{top:14%;height:14%}.copy{bottom:auto;top:68%;left:5%;width:90%;max-width:none;text-align:center}
-h2{font-size:clamp(23px,5vw,36px)}.ball{top:28%;left:2%}.boots{top:59%;right:3%}
-.a{top:28%;right:4%}.c,.d{display:none}.b{top:60%;left:7%}.rings{width:165vw}
-footer{bottom:3%;justify-content:space-between}.controls{top:-58px}
-#grid{grid-template-columns:repeat(4,1fr)}
+body{background:#0b0e0b url('bar.webp') center/cover fixed no-repeat}
+main{width:min(92vw,1350px);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.1svh,32px);padding:16px 0}
+header,.row,.foot,.steps{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:900 20px Georgia;letter-spacing:.04em}
+.brand span{color:#eab555}
+.round,.reset{border:1px solid #efcc8677;border-radius:32px;padding:10px 16px;font-size:13px;background:#1a110b88}
+.round{width:42px;height:42px;display:grid;place-items:center;padding:0;font:24px Arial}
+.round:hover,.reset:hover{background:#97693488}
+.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2}
+h1{font:900 clamp(28px,5.1svh,62px)/1 Georgia;text-transform:uppercase;letter-spacing:.035em;text-align:center;margin:0;color:#ffe4af;text-shadow:0 3px 4px #160800}
+.heading{text-align:center}
+.heading small{color:#ebc484;font:700 11px Arial;letter-spacing:.24em;text-transform:uppercase;display:block;margin-bottom:8px}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(10px,1.8svh,24px) 2.2%;width:min(88%,106svh);margin:auto;position:relative;isolation:isolate}
+.slot{scroll-margin-block:25px 84px;position:relative;aspect-ratio:2/3;border-radius:6%;container-type:inline-size;perspective:700px}
+.slot:disabled{cursor:default}
+.back,.front{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;backface-visibility:hidden;box-shadow:0 5px 12px #070403aa}
+.back{background:#14271e url(star.webp) center/cover;color:#ffdd91;animation:rock 4.7s ease-in-out infinite alternate;animation-delay:var(--offset)}
+.slot:disabled .back{filter:brightness(.62) saturate(.72)}
+.back strong{position:absolute;top:10%;left:0;right:0;font:bold 29cqw/1 Georgia;text-shadow:0 2px 3px black}
+.back svg{position:absolute;bottom:10%;width:18%;left:41%;stroke:currentColor;fill:none;stroke-width:2}
+.back em{position:absolute;bottom:12%;left:0;right:0;font:900 11cqw Arial;text-transform:uppercase}
+@keyframes rock{from{transform:translateY(-2.2%) rotate(-1.3deg)}to{transform:translateY(2.2%) rotate(1.3deg)}}
+.slot.ready,.slot.known{z-index:3}
+.ready .back{box-shadow:0 0 0 2px #fff0ba,0 0 20px 4px #ffae3799,inset 0 0 20px #ffc96344;animation:golden 2s infinite alternate}
+@keyframes golden{from{transform:translateY(0)}to{transform:translateY(-3%);filter:brightness(1.25)}}
+.slot:not(:disabled):hover{transform:scale(1.05);z-index:4}
+#mist{position:absolute;inset:-4% -5%;width:110%;height:108%;pointer-events:none;z-index:2;opacity:.63;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent),linear-gradient(transparent,#000 9% 91%,transparent);mask-composite:intersect}
+#mist:before,#mist:after{content:'';position:absolute;inset:-30% -60%;background:url('mist.svg') repeat;background-size:48% 68%;animation:waft 32s linear infinite alternate}
+#mist:after{animation:waft 23s linear infinite alternate-reverse;transform:scaleY(-1);opacity:.65;background-size:34% 50%}
+@keyframes waft{from{translate:-19% 0}to{translate:21% 9%}}
+body:has(#intro:not([hidden])) main{visibility:hidden}
+body:has(#intro:not([hidden])) main *,body:has(dialog[open]) #mist:before,body:has(dialog[open]) #mist:after{animation-play-state:paused}
+.foot{justify-content:center;flex-wrap:wrap}
+.cta{font:800 15px Arial;padding:14px 26px;background:linear-gradient(#ffe1a3,#dca14a);color:#281606;border-radius:28px;box-shadow:0 3px 0 #7f501e}
+.cta:hover{filter:brightness(1.12)}
+#score{font:700 15px Georgia;color:#ffe1a3;min-width:108px;text-align:center}
+#count{display:block;height:3px;background:#efce9240;margin-top:8px}
+#fill{display:block;height:100%;background:#ffcf77}
+.steps{justify-content:flex-start;flex-wrap:wrap;margin:20px auto 0}
+.steps button{font-size:14px}
+#track{width:100%;margin-top:16px}
+.zoom::backdrop{background:#100a04ed}.zoom h2{font-family:Georgia,serif}.zoom small{text-transform:uppercase}
+.zoom.reveal .profile>img{animation:turn .83s cubic-bezier(.15,.55,.26,1),sway 5.2s ease-in-out .83s infinite}
+.zoom.reveal article{animation:appear .38s .45s backwards}
+@keyframes turn{0%{transform:perspective(900px) rotateY(-100deg) scale(.6);opacity:0}100%{transform:perspective(900px) rotateY(0) scale(1) rotate(-1.7deg);opacity:1}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@media(max-aspect-ratio:1/1){
+main{width:94%;justify-content:flex-start}
+header{flex-wrap:wrap;justify-content:center}
+.heading{width:100%;order:3}
+.row{margin-left:auto}
+#grid{width:min(98%,660px);grid-template-columns:repeat(4,1fr);gap:16px 3%}
+.foot{position:sticky;bottom:0;z-index:5;padding:12px 0;background:linear-gradient(transparent,#0b0b09 30%)}
 }
 @media(max-width:600px){
-.brand{font-size:18px}.brand span{width:32px;height:32px;font-size:19px;margin-right:5px}
-.row{gap:8px}.pill,.action{padding:12px;font-size:11px}.round{width:40px;height:40px}
-small{font-size:10px}.copy{top:65%}h1{top:13%;height:13%}h1 svg{scale:1.04 1.38}.card{height:min(34%,58vw);top:44%}
-.track{top:45%}dialog{padding:16px}#grid{gap:8px}
+#grid{grid-template-columns:repeat(3,1fr);width:94%;gap:16px 4%}
+.brand{font-size:15px}header,.row{gap:7px}.reset{font-size:12px;padding:10px 12px}
+.cta{padding:13px 15px;font-size:14px}
+.steps{justify-content:center}
 }
-@media(max-height:700px) and (max-aspect-ratio:11/10){.copy{top:63%}h2{font-size:21px}.controls{top:-45px}}
-@media(max-height:570px) and (orientation:landscape){main{min-height:340px}header{top:1%}h1{top:14%;height:18%}.copy{bottom:18%}h2{font-size:20px}.boots{top:67%}footer{bottom:2%}.host{display:none}}
+@media(max-height:570px) and (orientation:landscape){#grid{width:90%}h1{font-size:22px}.heading small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -187,19 +186,11 @@ body:has(#canyon:not([hidden])) main{visibility:hidden}
 <button id="skip">Pomiń intro →</button><button id="pause" hidden>Ⅱ Pauza</button>
 </section>
 <main>
-<div id="fade"></div><div class="rings"></div>
-<header><button id="replay" class="brand" aria-label="Powtórz powitanie" title="Powtórz powitanie"><span>★</span>RODEO</button><div class="host">Klaudia’s &amp; Marlena’s</div>
-<div class="row"><button id="list" class="pill">Listy gończe</button><button class="pill round" id="full" aria-label="Pełny ekran" title="Pełny ekran"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></header>
-<img src="ball.png" alt="" class="dec ball"><img src="boots.png" alt="" class="dec boots">
-<i class="spark a">✦</i><i class="spark b">✦</i><i class="spark c">✦</i><i class="spark d">✦</i>
-<h1><svg viewBox="0 0 1200 210"><text x="600" y="179" text-anchor="middle" id="name" lengthAdjust="spacingAndGlyphs"></text></svg></h1>
-<div class="track"></div><section id="stage" aria-label="Uczestnicy"></section>
-<div class="copy" aria-live="polite"><small id="tag"></small><h2 id="role"></h2></div>
-<footer><button class="action" id="random"><svg class="icon" viewBox="0 0 24 24"><path d="M3 5H6C10 5 14 19 18 19H22L19 16M22 19L19 22M3 19H6Q8 19 10 15M14 9Q16 5 18 5H22L19 2M22 5L19 8"/></svg>Losuj osobę</button>
-<div class="row controls"><button class="round" id="prev" aria-label="Poprzednia osoba">←</button><div id="counter"></div><button class="round" id="next" aria-label="Następna osoba">→</button></div>
-<small><span id="score"></span><span id="progress"><span id="bar"></span></span></small></footer></main>
-<dialog id="all"><div class="row"><strong>Listy gończe</strong><button class="round" aria-label="Zamknij">×</button></div><div id="grid"></div><button class="pill" id="restart">Zacznij od nowa</button></dialog>
-<dialog class="zoom" aria-labelledby="guestName guestTitle" aria-describedby="bio"><button class="round" aria-label="Zamknij">×</button><div class="profile"><img alt="" style="aspect-ratio:533/800"><article><small id="serial"></small><h2 id="guestName"></h2><h3 id="guestTitle"></h3><p id="bio"></p></article></div></dialog>
+<header><button id="replay" class="brand" aria-label="Powtórz powitanie" title="Powtórz powitanie"><span>★</span>RODEO</button><div class="heading"><small>★ Rodeo Saloon ★</small><h1>Listy gończe</h1></div>
+<div class="row"><button id="restart" class="reset">Zacznij od nowa</button><button class="pill round" id="full" aria-label="Pełny ekran" title="Pełny ekran"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></header>
+<section id="grid" aria-label="Karty gości"><div id="mist" aria-hidden="true"></div></section>
+<div class="foot"><div id="score" aria-live="polite"><span id="scoreText"></span><span id="count"><span id="fill"></span></span></div><button id="open" class="cta"></button></div>
+</main><dialog class="zoom" aria-labelledby="guestName guestTitle" aria-describedby="bio"><button class="round" aria-label="Zamknij">×</button><div class="profile"><img alt="" style="aspect-ratio:533/800"><article><small id="serial"></small><h2 id="guestName"></h2><h3 id="guestTitle"></h3><p id="bio"></p><audio controls hidden id="track" aria-label="Nagranie gościa"></audio><div class="steps"><button class="cta" id="advance"></button><button class="reset" id="return">Wróć do kart</button></div></article></div></dialog>
 <script>
 const bios=["W miasteczku nie ma tajemnicy, której nie dałoby się rozliczyć. Zna każdą cyfrę, każdy rachunek i niejeden sposób na odzyskanie pieniędzy, które innym przepadłyby w urzędowych papierach. Podobno nawet szeryf dwa razy zastanawia się, zanim pokaże jej swoje księgi rachunkowe.", "Kobieta, która potrafi utrzymać w ryzach nawet najbardziej niesforną bandę rewolwerowców. W przeszłości miała do czynienia z mięsnym interesem, dziś dowodzi ludźmi w wielkiej fabryce, gdzie powstają wynalazki, bez których życie na pograniczu byłoby znacznie trudniejsze. Jej rumak Matiz może nie wygląda groźnie, ale podobno niejeden szybki koń nie nadąża za jego właścicielką.", "Człowiek, którego w miasteczku zna każdy. Szacunek zdobył nie gadaniem, lecz konkretnymi interesami. Handluje częściami do koni mechanicznych i potrafi znaleźć brakujący element nawet do najbardziej rozklekotanego powozu. Kiedy Piotrek zabiera głos, reszta saloonu zazwyczaj milknie.", "W świecie, w którym większość ludzi ufa koniom i rewolwerom, Artur ufa maszynom. Testuje mechaniczne wynalazki i szuka usterek, zanim te zdążą narobić kłopotów. Potrafi godzinami rozmawiać z urządzeniem, którego nikt poza nim nie rozumie. Niektórzy twierdzą, że to on pierwszy odkryje, jeśli w miasteczku coś przestanie działać.", "Ma głowę do liczb, oko do szczegółów i talent do łączenia faktów, których inni nawet nie zauważają. W miasteczku pełni rolę komisarza, choć nie samym śledztwem żyje. Ostatnio wpadł na pomysł, by dostarczać jedzenie prosto pod drzwi mieszkańców, dzięki czemu nawet najbardziej zapracowani kowboje nie muszą ruszać się ze swoich rancz. Ma smykałkę do organizacji, ale i charakter, który nie pozwala mu łatwo odpuścić. Lepiej nie znaleźć się na jego celowniku!", "Dla niej nie ma zbyt trudnego przypadku, jeśli chodzi o czworonożnych mieszkańców miasteczka. Ratuje zwierzęta, zna się na ich charakterach i potrafi rozpoznać chorego rumaka z odległości stu kroków. W domu czekają na nią Liam i wierny pies Stormi. Lepiej nie wchodzić jej w drogę, gdy walczy o życie swojego pacjenta.", "Pojawiła się w miasteczku z dalekiego, północnego landu, a jej przeszłość owiana jest tajemnicą. Nikt dokładnie nie wie, co sprowadziło ją na Dziki Zachód. Mówi z nutą obcego akcentu i nie zawsze zdradza, co naprawdę myśli. Jedno jest pewne – nie przybyła tutaj bez powodu.", "Nic nie umknie jej uwadze. Potrafi godzinami analizować nagrania z kamer i wyłapywać szczegóły, których inni nawet nie zauważają. Dawniej pracowała przy obsłudze wesel, więc wie, że za każdym uśmiechem może kryć się jakaś historia. Jeśli ktoś myśli, że uda mu się ukryć swoje przewinienia, powinien dwa razy się zastanowić.", "Człowiek papierów, pieczątek i niekończących się procedur. W miasteczku nie załatwisz niczego bez jego podpisu. Zna wszystkie lokalne przepisy, a jego biurko skrywa więcej dokumentów niż niejeden bank. Na pierwszy rzut oka spokojny i poukładany. W końcu ktoś musi pilnować porządku w tym całym chaosie.", "Zna sekrety produkcji najlepszych kiełbas, kabanosów i parówek. Potrafi rozpoznać skład nawet najbardziej podejrzanej mieszanki. Po godzinach zajmuje się urządzaniem własnego kąta, bo nawet na Dzikim Zachodzie trzeba mieć gdzie wracać. Ma oko do szczegółów i nie lubi fuszerki.", "W miasteczku mówią, że trochę postradał zmysły. Zamiast rozmawiać o koniach i pogodzie, godzinami opowiada o programowaniu, maszynach i wynalazkach, których nikt nie potrafi zrozumieć. Twierdzi, że kiedyś wszystkie powozy będą sterowane bez woźnicy. Większość mieszkańców puka się w czoło, ale kto wie, może właśnie on wyprzedza swoją epokę?", "Zajmuje się handlem na odległość, więc nawet na Dzikim Zachodzie potrafi sprzedać coś, czego nikt jeszcze nie widział. Kocha zwierzęta bardziej niż niejednego człowieka, a mięso omija szerokim łukiem. Zawsze uśmiechnięta, życzliwa i gotowa wysłuchać cudzych problemów. Uważaj jednak – nawet najspokojniejsza dusza ma swoje granice.", "Człowiek od technicznych zagadek i usprawniania wszystkiego, co da się usprawnić. Posiada najszybszego konia w całym miasteczku – Golfa. Podobno potrafi przejechać nim przez pustynię szybciej, niż inni zdążą osiodłać swoje rumaki. Zawsze ma plan, choć nie każdy wie, dokąd właściwie zmierza.", "Naprawi każdy powóz, podłączy każdą instalację i poradzi sobie z usterką, której inni nawet nie potrafią zlokalizować. Ma jednak pewną słabość – piękne damy. Choć jego serce pozostaje oficjalnie wolne, w saloonie krążą plotki o licznych złamanych sercach. On sam twierdzi, że to tylko nieporozumienia techniczne.", "W miasteczku pilnuje, by żaden dług nie został zapomniany. Jej nazwisko pojawia się w rozmowach tych, którzy mają coś do ukrycia przed wierzycielami. Charakterystyczny tatuaż przy obojczyku sprawia, że trudno pomylić ją z kimkolwiek innym. Nie wiadomo, czy bardziej niebezpieczne są jej kontakty, czy pamięć do cudzych zobowiązań.", "Człowiek, który potrafi zrobić hałas większy niż strzelanina pod saloonem. Znany muzyk, którego rytmy rozbrzmiewają w całym miasteczku. Gdy Patryk siada za bębnami, nawet najbardziej ponury kowboj zaczyna podrygiwać. Podobno zna rytm każdej dobrej ucieczki.", "W jej laboratorium dzieją się rzeczy, których zwykli mieszkańcy saloonu nie są w stanie pojąć. Miesza, bada i eksperymentuje, a jej specjalnością są tajemnicze mikstury pachnące lepiej niż cały saloon. Niektórzy twierdzą, że potrafi zamienić zwykły wosk w prawdziwe złoto. Lepiej nie pytać, co jeszcze znajduje się w jej fiolkach.", "Buduje drogi, po których inni mogą uciekać przed szeryfem. Człowiek o niespożytej energii, zawsze gotowy do żartów i małych rozrób. Gdy w miasteczku coś się wali, Szymon najpierw sprawdza, czy da się to naprawić, a potem zastanawia się, czy przypadkiem sam nie miał z tym nic wspólnego.", "Współprowadzi z mężem mobilny interes, który serwuje jedzenie spragnionym i głodnym wędrowcom. Zna się na smakach, ale sama mięsa nie jada. Jej największą słabością są koty – podobno potrafi przerwać nawet najważniejsze spotkanie, jeśli gdzieś w pobliżu miauknie jakiś futrzasty mieszkaniec. Nie daj się zwieść jej łagodności.", "Przybył z Krakowa, by podbić gospodarczo Dziki Zachód. Prowadzi własne interesy, organizuje pojedynki strzeleckie i karmi głodnych wędrowców. Potrafi sprzedać pomysł, zanim ktokolwiek zdąży zapytać o cenę. Podobno ma więcej planów biznesowych niż mieszkańcy miasteczka koni.", "Zna ludzi, którzy znają ludzi. Zajmuje się karierami gwiazd, pilnuje ich interesów i wie, jak zrobić z przeciętnego kowboja prawdziwą sławę. W miasteczku ma sporo znajomości, a jej kontakty mogą otworzyć niemal każde drzwi. Nie każdy jednak cieszy się z tego, jak dobrze zna cudze sprawy."]
 const guests=`Klaudia|Postrach Urzędu Skarbowego
@@ -223,83 +214,82 @@ Szymon|Kowboj Bez Hamulców
 Laura|Pani od Kulinarnych Interesów
 Rafał|Przedsiębiorca z Dużego Miasta
 Julia|Łowczyni Talentów`.split('\n').map(s=>s.split('|'))
-const $=s=>document.querySelector(s), grid=$('#grid'), pad=i=>String(i+1).padStart(2,'0'),key='rodeo.2026.seen'
-
-const total=guests.length,wrap=i=>(i+total)%total,main=$('main'),all=$('#all'),zoom=$('.zoom'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-let seen=new Set(),current=0
-try{seen=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(i=>guests[i]));current=Number(localStorage.getItem(key+".current")??([...seen].pop()??0))}catch{}
-const colors=[['#ffac54','#eb5224','#a52317'],['#ffade2','#cf3567','#751036'],['#ffba61','#ba491a','#73220f'],['#8adbb6','#197b74','#093d44'],['#e99993','#a42f39','#581322'],['#f5a1d1','#975493','#44255a']]
-const cards=guests.map(([name,role],i)=>{
+const $=s=>document.querySelector(s),grid=$('#grid'),pad=i=>String(i+1).padStart(2,'0')
+const total=guests.length,main=$('main'),zoom=$('.zoom'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const progressKey='rodeo.order.v1',audio=$('#track')
+// Assign recordings by the two-digit card number, e.g. '01':'voice/01.mp3'.
+const recordings={}
+let unlocked=0,active=-1
+try{const n=Number(localStorage.getItem(progressKey));if(Number.isInteger(n)&&n>=0&&n<=total)unlocked=n}catch{}
+const slots=guests.map((_,i)=>{
  const btn=document.createElement('button')
- btn.className='card';btn.innerHTML='<img draggable="false" alt="" src="'+pad(i)+'.webp">'
- btn.onclick=()=>{if(Date.now()<block)return;if(i!==current)show(i)
- $('.zoom img').src=pad(i)+'.webp';$('#serial').textContent='★  List gończy nr '+pad(i)
+ btn.style.setProperty('--offset',-(i*1.713%8)+'s')
+ btn.onclick=()=>present(i)
+ grid.append(btn)
+ return btn
+})
+function renderDeck(){
+ slots.forEach((btn,i)=>{
+  const mode=i<unlocked?'known':i===unlocked?'ready':'locked'
+  if(btn.classList.contains(mode))return
+  btn.className='slot '+mode
+  btn.disabled=i>unlocked
+  btn.setAttribute('aria-label',i<unlocked?pad(i)+' – '+guests[i].join(' – '):(i===unlocked?'Odkryj kartę ':'Zablokowana karta ')+pad(i))
+  btn.innerHTML=i<unlocked?'<img class="front" alt="" src="'+pad(i)+'.webp">':'<span class="back"><strong>'+pad(i)+'</strong>'+(i===unlocked?'<em>Odkryj</em>':'<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/></svg>')+'</span>'
+ })
+ $('#scoreText').textContent='Odkryto '+unlocked+' z '+total
+ $('#fill').style.width=100*unlocked/total+'%'
+ $('#open').textContent=unlocked<total?'Odkryj gościa nr '+pad(unlocked)+' →':'Wszyscy odkryci ★'
+ $('#open').disabled=unlocked===total
+ try{localStorage.setItem(progressKey,unlocked)}catch{}
+}
+function silence(){
+ audio.pause()
+ if(audio.hasAttribute('src')){audio.removeAttribute('src');audio.load()}
+ audio.hidden=true
+}
+function present(i){
+ if(!$('#intro').hidden||!Number.isInteger(i)||i<0||i>unlocked||i>=total)return
+ const fresh=i===unlocked
+ if(fresh){unlocked++;renderDeck()}
+ active=i
+ const [name,role]=guests[i]
+ $('.zoom img').src=pad(i)+'.webp'
+ $('#serial').textContent='★  List gończy nr '+pad(i)
  $('#guestName').textContent=name
  $('#guestTitle').textContent=role
  $('#bio').textContent=bios[i]
- zoom.showModal();zoom.scrollTop=0}
- $('#stage').append(btn);return btn
-})
-function move(el,frames,duration=700){
- if(!reduce){el.getAnimations().forEach(a=>a.cancel());el.animate(frames,{duration,easing:'cubic-bezier(.18,.7,.25,1)'})}
+ $('#advance').textContent=i===total-1?'Zakończ pokaz':i+1===unlocked?'Odkryj gościa nr '+pad(i+1)+' →':'Następna osoba →'
+ silence()
+ if(recordings[pad(i)]){
+  audio.src=recordings[pad(i)];audio.hidden=false;audio.play().catch(()=>{})
+ }
+ zoom.classList.remove('reveal')
+ if(!zoom.open)zoom.showModal()
+ zoom.scrollTop=0
+ void zoom.offsetWidth
+ if(fresh)zoom.classList.add('reveal')
+ $('.zoom .round').focus({preventScroll:true})
 }
-function show(index){
- const old=current
- current=wrap(index)
- const dir=wrap(current-old)>10?-1:1
- seen.add(current)
- try{localStorage.setItem(key+".current",current);localStorage.setItem(key,JSON.stringify([...seen]))}catch{}
- const [name,role]=guests[current]
- const bg=getComputedStyle(main).backgroundImage
- $('#fade').style.backgroundImage=bg
- colors[current%colors.length].forEach((v,j)=>main.style.setProperty(['--light','--mid','--dark'][j],v))
- move($('#fade'),[{opacity:1},{opacity:0}],900);$('#fade').style.opacity=0
- $('#name').textContent=name.toUpperCase();$('#name').setAttribute('textLength',Math.min(1000,name.length*132))
- $('#tag').textContent='★  List gończy nr '+pad(current)
- $('#role').textContent=role
- move($('h1 svg'),[{opacity:0,transform:'translateX('+dir*80+'px)'},{opacity:1,transform:'none'}])
- move($('.copy'),[{opacity:0,translate:'0 30px'},{opacity:1,translate:'0 0'}])
- $('#counter').innerHTML=pad(current)+' <span> / '+total+'</span>'
- $('#score').textContent='Odkryto '+seen.size+' z '+total
- $('#bar').style.width=(seen.size/total*100)+'%'
- $('#random').lastChild.textContent=seen.size===total?'Od początku':'Losuj osobę'
- cards.forEach((b,i)=>{
- const d=wrap(i-current+10)-10,a=Math.abs(d),side=Math.sign(d)
- const visible=a<=2
- b.style.cssText='--x:'+side*[0,111,200,256][Math.min(a,3)]+'%;--y:'+[-1,-5,-11,-16][Math.min(a,3)]+'%;--angle:'+(a?side*(10+a*2):-2)+'deg;--tilt:'+(-side*17)+'deg;--size:'+([1,.76,.53][a]||.3)+';--bright:'+([1,.83,.62][a]||.4)+';opacity:'+Number(visible)+';z-index:'+(10-a)+';pointer-events:'+(visible?'auto':'none')
- b.inert=!visible;b.setAttribute('aria-current',String(!a))
- b.setAttribute('aria-label','Pokaż plakat i opis – '+name+' – '+role)
- })
+$('#advance').onclick=()=>active===total-1?zoom.close():present(active+1)
+$('#open').onclick=()=>present(unlocked)
+$('.zoom .round').onclick=$('#return').onclick=()=>zoom.close()
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+zoom.onclose=()=>{
+ silence()
+ const btn=slots[Math.min(active+1,unlocked,total-1)]
+ btn?.focus({preventScroll:true})
+ btn?.scrollIntoView({block:'nearest',behavior:reduce?'instant':'smooth'})
 }
-function reset(){if(confirm('Rozpocząć pokaz od pierwszej osoby i wyzerować licznik?')){seen.clear();all.close();show(0)}}
-$('#restart').onclick=reset
-$('#random').onclick=()=>{
- const remaining=guests.map((_,i)=>i).filter(i=>!seen.has(i))
- if(!remaining.length)return reset()
- show(remaining[Math.floor(Math.random()*remaining.length)])
+$('#restart').onclick=()=>{
+ if(!unlocked||!confirm('Zakryć wszystkie karty i wrócić do gościa nr 01?'))return
+ unlocked=0;renderDeck();window.scrollTo(0,0)
 }
-$('#list').onclick=()=>{
- grid.replaceChildren()
- guests.forEach(([n,r],i)=>{
- const b=document.createElement('button')
- b.innerHTML=seen.has(i)?'<img alt="'+n+' – '+r+'" src="'+pad(i)+'.webp">':pad(i)
- b.onclick=()=>{all.close();show(i)};grid.append(b)
- })
- all.showModal()
-}
-for(const dlg of [zoom,all]){dlg.querySelector('button').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()}}
-$('#next').onclick=()=>show(current+1);$('#prev').onclick=()=>show(current-1)
-document.onkeydown=e=>{if($('#intro').hidden&&!document.querySelector('dialog[open]')&&['ArrowRight','ArrowLeft'].includes(e.key))show(current+(e.key==='ArrowRight'?1:-1))}
-let start,block=0,wheel=0
-main.onpointerdown=e=>{start=[e.clientX,e.clientY]}
-main.onpointercancel=()=>start=null
-main.onpointerup=e=>{if(!start)return;const x=e.clientX-start[0],y=e.clientY-start[1];start=null;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)){block=Date.now()+350;show(current-Math.sign(x))}}
-main.onwheel=e=>{if(e.ctrlKey||Date.now()<wheel||innerHeight<main.offsetHeight)return;const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(delta)>12){wheel=Date.now()+800;show(current+Math.sign(delta))}}
+renderDeck()
 const full=$('#full')
 if(!document.fullscreenEnabled)full.remove()
 full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.remove()}}
 document.onfullscreenchange=()=>{full.title=document.fullscreenElement?'Wyjdź z pełnego ekranu':'Pełny ekran';full.setAttribute('aria-label',full.title)}
-show(current)
 ;(()=>{
 const intro=$('#intro'),film=$('#film'),entry=$('#entry'),start=$('#start'),pause=$('#pause'),skip=$('#skip'),replay=$('#replay'),who=$('#who'),words=$('#words'),duo=$('#duo')
 let timer,frame,run=0
