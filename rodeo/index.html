@@ -175,6 +175,37 @@ body:has(#canyon:not([hidden])) main{visibility:hidden}
 #canyon:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,#280a033a)}
 </style>
 <section id="intro" aria-label="Powitanie w saloonie">
+<style>
+#intro.talking{background:#120c07 url(bar.webp) center/cover no-repeat}
+#intro.talking:before{background:linear-gradient(90deg,#1d0f0633,#11080555)}
+#intro.talking :is(#saloon,#entry,#canyon,.badge,#skip,#pause){display:none}
+#hostScene{position:absolute;inset:0;animation:appear .48s both}
+#hostPhoto{position:absolute;height:95%;bottom:0;left:24%;transform:translateX(-50%);animation:arrive .97s cubic-bezier(.16,.76,.26,1) both;pointer-events:none}
+@keyframes arrive{from{transform:translateX(-105%);opacity:0}to{transform:translateX(-50%);opacity:1}}
+#hostBox{position:absolute;left:42%;right:7%;top:45%;transform:translateY(-50%);text-align:center}
+#bubble{position:relative;padding:clamp(22px,5vh,64px) 7%;border:3px solid #b77c33;outline:1px dashed #86571b;outline-offset:-10px;border-radius:15px;background:radial-gradient(ellipse,#fff5d5,#eec382);box-shadow:0 12px 40px #140a05ac;color:#361905}
+#bubble:before{content:'';position:absolute;right:100%;top:38%;width:clamp(20px,3vw,60px);height:44px;background:#edc584;clip-path:polygon(0 20%,100% 0,100% 100%)}
+#bubble small{font:bold clamp(14px,1.4vw,25px) Georgia;letter-spacing:.14em;text-transform:uppercase;color:#813a1d}
+#hostText{font:bold clamp(21px,2.4vw,43px)/1.23 Georgia;text-wrap:balance;margin:14px 0 0;min-height:2.46em;display:grid;align-items:center}
+#hostActions{position:absolute;top:100%;width:100%;padding-top:clamp(15px,4vh,50px)}
+#intro #continue,#intro #say{color:#351806;background:linear-gradient(#ffebae,#efb757);border:2px solid #ffdb8d;font:bold clamp(17px,1.7vw,28px) Georgia;padding:14px 36px;box-shadow:0 0 26px #ffae3455,0 4px #673211;animation:appear .35s both}
+#intro #continue:hover,#intro #say:hover{filter:brightness(1.13)}
+#intro #continue:after{content:' →'}
+@media(max-aspect-ratio:4/5){
+ #hostPhoto{height:73%;top:3%;left:44%;bottom:auto}
+ #hostBox{left:5%;right:5%;top:auto;bottom:16%;transform:none}
+ #bubble{padding:24px 6%}
+ #bubble:before{right:60%;top:-21px;height:22px;width:32px;clip-path:polygon(20% 0,0 100%,100% 100%)}
+ #hostActions{padding-top:2.5svh}
+ #hostText{font-size:clamp(18px,5vw,27px);min-height:3.69em}
+}
+@media(max-height:500px){#hostBox{top:39%;bottom:auto;transform:translateY(-50%)}#hostText{font-size:17px}#intro #continue,#intro #say{padding:9px 20px}}
+</style>
+<section id="hostScene" aria-label="Marlena przedstawia gości" hidden>
+<img id="hostPhoto" src="host.webp" alt="Marlena">
+<div id="hostBox"><div id="bubble" hidden><small>★ Marlena ★</small><p id="hostText" aria-live="polite"></p></div>
+<div id="hostActions"><button id="say" hidden>Odtwórz powitanie</button><button id="continue" hidden>Przejdź dalej</button></div></div>
+</section>
 <div id="saloon">
 <h2>RODEO</h2>
 <div id="duo"><video id="film" playsinline preload="auto" poster="welcome.webp" src="welcome.mp4" aria-label="Powitanie Marleny i Klaudii"></video></div>
@@ -219,10 +250,10 @@ const total=guests.length,main=$('main'),zoom=$('.zoom'),reduce=matchMedia('(pre
 const progressKey='rodeo.order.v1',audio=$('#track')
 // Voice files have ~500 ms of pre-roll so play() stays inside the user gesture.
 const recordings={"01": "voice/01.m4a", "02": "voice/02.m4a", "03": "voice/03.m4a", "04": "voice/04.m4a", "05": "voice/05.m4a", "06": "voice/06.m4a", "07": "voice/07.m4a", "08": "voice/08.m4a", "09": "voice/09.m4a", "10": "voice/10.m4a", "11": "voice/11.m4a", "12": "voice/12.m4a", "13": "voice/13.m4a", "14": "voice/14.m4a", "15": "voice/15.m4a", "16": "voice/16.m4a", "17": "voice/17.m4a", "18": "voice/18.m4a", "19": "voice/19.m4a", "20": "voice/20.m4a", "21": "voice/21.m4a"}
-const greeting=new Audio('voice/welcome.m4a')
+const greeting=new Audio('voice/host.m4a')
 greeting.preload='auto'
 function stopGreeting(){greeting.pause();greeting.currentTime=0}
-function playGreeting(){stopGreeting();greeting.play().catch(()=>{})}
+
 
 let unlocked=0,active=-1
 try{const n=Number(localStorage.getItem(progressKey));if(Number.isInteger(n)&&n>=0&&n<=total)unlocked=n}catch{}
@@ -330,6 +361,48 @@ function caption(){
  }
  if(!film.paused&&!intro.hidden)frame=requestAnimationFrame(caption)
 }
+const scene=$('#hostScene'),say=$('#say'),forward=$('#continue'),bubble=$('#bubble'),subtitle=$('#hostText')
+const lines=['Kowboje i kowbojki,','przed wami niezapomniany wieczór.','Przeżyjmy go razem z…']
+function syncSpeech(){
+ const t=greeting.currentTime
+ const line=lines[t<1.46?0:t<3.66?1:2]
+ if(subtitle.textContent!==line)subtitle.textContent=line
+}
+function speak(){
+ if(scene.hidden)return
+ if(greeting.error)greeting.load()
+ say.hidden=true
+ greeting.play().catch(()=>{
+  if(!scene.hidden&&!greeting.error)say.hidden=false
+ })
+}
+function introduce(){
+ if(intro.hidden||!scene.hidden)return
+ run++;clearTimeout(timer);cancelAnimationFrame(flight);cancelAnimationFrame(frame)
+ scene.hidden=false;intro.classList.add('talking')
+ film.pause();stopGreeting()
+ forward.hidden=bubble.hidden=say.hidden=true
+ subtitle.textContent=''
+ timer=setTimeout(speak,1000)
+}
+greeting.onplaying=()=>{bubble.hidden=false;say.hidden=true;syncSpeech()}
+greeting.ontimeupdate=()=>{if(!scene.hidden)syncSpeech()}
+greeting.onpause=()=>{if(!scene.hidden&&!greeting.ended&&!greeting.error)say.hidden=false}
+greeting.onended=()=>{
+ if(scene.hidden)return
+ say.hidden=true;subtitle.textContent=lines[2]
+ forward.hidden=false;forward.focus({preventScroll:true})
+}
+greeting.onerror=()=>{
+ if(scene.hidden)return
+ subtitle.textContent=lines.join(' ');bubble.hidden=say.hidden=forward.hidden=false
+}
+say.onclick=speak
+forward.onclick=()=>{
+ if(forward.hidden)return
+ scene.hidden=true;intro.classList.remove('talking')
+ stopGreeting();closeIntro()
+}
 function closeIntro(){
  run++;clearTimeout(timer);cancelAnimationFrame(flight);canyon.hidden=true;cancelAnimationFrame(frame);intro.hidden=true;film.pause();main.inert=false
  replay.focus({preventScroll:true})
@@ -414,12 +487,13 @@ function begin(){
 film.onplaying=()=>{if(intro.hidden){film.pause();return}pause.hidden=false;start.hidden=true;cancelAnimationFrame(frame);caption()}
 film.onpause=()=>{if(!intro.hidden&&!film.ended){cancelAnimationFrame(frame);pause.hidden=true;start.hidden=false;start.textContent='▶ Wznów'}}
 film.onerror=blocked
-film.onended=()=>{if(!intro.hidden){closeIntro();playGreeting()}}
+film.onended=introduce
 pause.onclick=()=>film.pause()
-start.onclick=play;skip.onclick=closeIntro;replay.onclick=begin
+start.onclick=play;skip.onclick=introduce;replay.onclick=begin
 document.addEventListener('keydown',e=>{
  if(intro.hidden)return
- if(e.key==='Escape')closeIntro()
+ if(!scene.hidden)return
+ if(e.key==='Escape')introduce()
  if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!start.hidden)play();else if(!pause.hidden)film.pause()}
 })
 begin()
