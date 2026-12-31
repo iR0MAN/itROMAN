@@ -312,7 +312,7 @@ body:has(#casefile[open]){overflow:hidden}
 </style>
 
 <dialog id="truth" aria-label="Rozwiązanie zagadki">
-<div id="evidence" aria-hidden="true"></div>
+<div id="evidence" aria-hidden="true"><canvas id="cheers" width="1200" height="700" hidden style="position:absolute;width:100%;height:100%;object-fit:contain;z-index:1"></canvas></div>
 <img id="narrator" src="host.webp" alt="Marlena">
 <div id="answer">
 <small>★ &nbsp; MARLENA &nbsp; ★</small>
@@ -611,10 +611,75 @@ const cards=groups.map((_,i)=>{
 })
 const reveal=$('#revealTruth'),truth=$('#truth'),solution=$('#solution'),again=$('#repeatTruth')
 const phrases=[[1.35, "Niezły trop!"], [2.9, "Ale czy jest to rozwiązanie zagadki?"], [6.55, "Morderstwo w Kołłątajewie."], [8.75, "Ostateczna prawda."], [11.25, "Kołłątajew. Miasteczko, które na pierwszy rzut oka wydawało się spokojne."], [17.2, "Ale jak pokazało śledztwo, za niejednym uśmiechem kryła się tajemnica,"], [21.1, "a niejedna osoba miała coś za uszami."], [25.5, "W trakcie dochodzenia ujawniono naprawdę zaskakujące fakty."], [30.0, "Okazało się, że Marlena wymieniała z Mikołajem dość osobliwe spojrzenia."], [36.25, "Trudno powiedzieć, co dokładnie oznaczały, ale…"], [39.5, "czy Artur nie powinien zacząć zadawać pytań?"], [43.25, "Roland natomiast regularnie wpłacał haracze Rafałowi."], [47.5, "Jak twierdzą mieszkańcy miasteczka, w ostatnim czasie"], [50.7, "otwarto obwoźny biznes dostarczający lody mieszkańcom i wędrowcom."], [55.9, "Podobno na szyldzie widniała nazwa „Golfowe Lody”."], [61.1, "Lody prosto z trasy."], [64.3, "Mikołaj również nie próżnował."], [66.7, "Otaczał się pięknymi kobietami, które najwyraźniej nie szczędziły mu zainteresowania."], [73.1, "Sandra i Klaudia zdawały się wyjątkowo dobrze odnajdywać w jego towarzystwie."], [78.8, "Ciekawe tylko, czy ich mężowie wiedzą,"], [83.35, "jak wiele się tam dzieje."], [86.8, "Adam z kolei coraz skuteczniej przekonywał mieszkańców do swoich wynalazków."], [92.7, "Kasia, Karolina i Alex dali się wciągnąć w jego pomysły."], [97.4, "Ostatnio opowiadał nawet o latających powozach, które nazywa dronami"], [102.2, "i które w przyszłości mają same wiedzieć, dokąd lecieć."], [106.2, "Bzdura!"], [108.0, "Szymon ujawnił natomiast swoje zamiłowanie do kocich przebieranek."], [114.0, "Jak się okazuje, Sandra, Laura i Julka mają słabość do słodkich kotków,"], [119.0, "więc najwyraźniej znalazł swoje odpowiednie grono."], [124.2, "Udało się również rozwiązać zagadkę znikających przekąsek z salonu."], [129.6, "Za wszystkie puste miski odpowiadał…"], [132.0, "Artur!"], [133.9, "Jednak wśród tych wszystkich plotek i osobliwych odkryć"], [137.8, "pojawił się trop znacznie poważniejszy."], [141.2, "Jedno ze zdjęć zwróciło szczególną uwagę śledczych."], [145.4, "Julia i Stachu."], [148.2, "Stoją bardzo blisko siebie, rozmawiają,"], [151.3, "a ich spojrzenia mogą sugerować, że łączyło ich coś więcej."], [155.5, "Czy rzeczywiście był to romans?"], [158.2, "A może za tym spotkaniem kryło się coś zupełnie innego?"], [163.1, "Wkrótce okazało się, że Julia odkryła znacznie poważniejszą tajemnicę."], [168.6, "Stachu, który odpowiadał za branie pieniędzy od mieszkańców,"], [172.6, "od dłuższego czasu prowadził nieuczciwe rozliczenia."], [177.6, "W każdej kolejnej puli pieniędzy czegoś brakowało."], [181.4, "Z pozoru niewielkie kwoty."], [185.1, "Ale mieszkańcy nie mieli pojęcia, kto ich oszukuje."], [191.9, "Julia zaczęła łączyć fakty."], [194.0, "Chciała rozliczyć Stacha z jego machlojek"], [197.3, "i ujawnić, co naprawdę działo się z pieniędzmi mieszkańców."], [201.5, "I właśnie wtedy poznajemy prawdziwy przebieg zdarzeń."], [205.9, "To nie Stachu oddał śmiertelny strzał."], [209.37, "Zrobiła to Karolina."], [211.95, "Kierowana zazdrością i przekonana o bliskiej relacji Stacha i Julii,"], [217.17, "postanowiła pozbyć się swojej rywalki."], [220.5, "Nie wiedziała jednak, że cała historia wyglądała zupełnie inaczej,"], [224.65, "niż sobie wyobrażała."], [227.9, "Julia nie była kochanką Stacha."], [230.5, "Była osobą, która chciała ujawnić jego oszustwa."], [234.35, "Karolina zabiła Julię z zazdrości,"], [236.7, "nie znając prawdziwego powodu ich spotkania."], [240.2, "Ot tak, w Kołłątajewie wyszło na jaw,"], [243.1, "że prawdziwy morderca przez cały czas znajdował się wśród mieszkańców."], [248.5, "Szeryfie Piotrze, zagadka rozwiązana!"], [251.95, "A mieszkańcy Kołłątajewa?"], [255.06, "Cóż…"], [256.2, "Po tym wszystkim chyba już nigdy nie spojrzą na siebie tak samo."]]
-const cuts=[[0,0],[30,1],[43.25,2],[64.3,3],[86.8,5],[108,6],[131.95,7],[134,0],[141.2,8],[209.37,9],[227.9,8],[234.35,0],[240.2,0]]
+const cuts=[[0,0],[12.6,10],[30,1],[43.25,2],[64.3,3],[86.8,5],[108,6],[131.95,7],[134,0],[141.2,8],[209.37,9],[227.9,8],[234.35,0],[240.2,0]]
 const slides=[]
 let opening,tracking,started=false
+const sparks=$('#cheers'),brush=sparks.getContext('2d'),mug=new Image()
+let glass,previous=-1
+function clink(){
+ if(!glass||glass.state!=='running'||solution.muted)return
+ for(const [hz,vol,life] of [[1280,.046,.33],[1740,.032,.24],[2970,.016,.17],[4270,.01,.095],[947,.026,.26]]){
+  const tone=glass.createOscillator(),gain=glass.createGain(),now=glass.currentTime
+  tone.frequency.value=hz
+  gain.gain.setValueAtTime(0,now)
+  gain.gain.linearRampToValueAtTime(vol*solution.volume,now+.003)
+  gain.gain.exponentialRampToValueAtTime(.00001,now+life)
+  tone.connect(gain).connect(glass.destination);tone.start();tone.stop(now+life)
+ }
+}
+function toast(time){
+ const t=time-248.25
+ if(previous<.9&&previous>.35&&t>=.9&&t<1.12&&!solution.seeking&&!solution.paused)clink()
+ previous=t
+ sparks.hidden=t<0||t>=5.6
+ if(sparks.hidden)return
+ const c=brush,w=1200,h=700
+ c.clearRect(0,0,w,h)
+ const age=reduce?1.05:t
+ const fade=Math.min(1,age*4,(5.6-age)*1.6)
+ c.save()
+ c.globalCompositeOperation='lighter';c.shadowBlur=7
+ for(const [start,x,y,size,color] of [[.26,248,214,220,'#ffb643'],[.56,925,235,237,'#ff673a'],[.9,600,209,272,'#ffdb7c'],[1.65,167,348,180,'#ffae43'],[2.15,986,304,226,'#ffda82'],[2.85,370,181,203,'#ff7e42'],[3.46,798,192,218,'#ffcf64']]){
+  c.shadowColor=color;const a=age-start
+  if(a<0||a>2.12)continue
+  const glow=c.createRadialGradient(x,y,0,x,y,size)
+  glow.addColorStop(0,color);glow.addColorStop(1,'transparent')
+  c.globalAlpha=fade*.42*Math.exp(-a*3);c.fillStyle=glow;c.fillRect(x-size,y-size,size*2,size*2)
+  for(let i=0;i<96;i++){
+   const angle=i*2.39996,r=size*(.73+.26*Math.cos(i*44.17)),dx=r*Math.sin(angle),dy=r*Math.cos(angle)
+   const life=1.65+.46*Math.sin(i*54)
+   if(a>life)continue
+   c.globalAlpha=fade*(1-a/life)*(.8+.2*Math.cos(i*43+a*22))
+   c.strokeStyle=i%3?color:'#fff5cc';c.lineWidth=i%4?3.5:5;c.lineCap='round'
+   c.beginPath()
+   for(let j=0;j<2;j++){
+    const u=Math.max(0,a-(1-j)*.135),f=1-Math.exp(-u*2.7)
+    c.lineTo(x+dx*f,y+dy*f+74*u*u)
+   }
+   c.stroke()
+  }
+ }
+ c.restore()
+ const u=Math.min(1,age/.9),v=Math.max(0,age-.9),bounce=(1-Math.exp(-v*5))*(1+.28*Math.sin(v*9)*Math.exp(-v*2))
+ for(const sign of [-1,1]){
+  c.save()
+  c.globalAlpha=fade
+  c.translate(600+sign*(290*(1-u*u)+54*bounce),222+240*(1-u)**2+48*bounce+Math.max(0,age-4.8)**2*180)
+  c.scale(-sign,1)
+  c.rotate(-.08+.39*u-.2*bounce)
+  if(mug.naturalWidth)c.drawImage(mug,-.816*395,-.15*395,395,395)
+  c.restore()
+ }
+ if(v>0&&v<.85){
+  c.fillStyle='#ffedb9'
+  for(let i=0;i<30;i++){
+   c.beginPath();c.arc(600+Math.sin(i*75)*v*256,215-v*(160+150*Math.sin(i*5))+375*v*v,4*(1-v),0,Math.PI*2);c.fill()
+  }
+ }
+}
+
 function syncTruth(){
+ if(truth.open&&started)toast(solution.currentTime)
  if(!truth.open||!started)return
  const t=solution.currentTime+1.18
  const words=phrases.findLast(c=>c[0]<=t)?.[1]||''
@@ -642,6 +707,9 @@ again.onclick=()=>{if(solution.ended)solution.currentTime=0;startTruth()}
 reveal.onclick=()=>{
  if(!groups.includes(1)||truth.open)return
  started=false
+ sparks.hidden=true;previous=-1
+ if(!mug.src)mug.src='ending/mug.webp'
+ try{glass??=new AudioContext();glass.resume().catch(()=>{})}catch{}
  again.hidden=$('#answer').hidden=true
  if(!slides.length)for(const i of new Set(cuts.map(c=>c[1]).filter(Boolean))){
   const img=new Image()
