@@ -201,10 +201,31 @@ body:has(#canyon:not([hidden])) main{visibility:hidden}
 }
 @media(max-height:500px){#hostBox{top:39%;bottom:auto;transform:translateY(-50%)}#hostText{font-size:17px}#intro #continue,#intro #say{padding:9px 20px}}
 </style>
-<section id="hostScene" aria-label="Marlena przedstawia gości" hidden>
+<style>#julaFilm{display:block;width:100%;aspect-ratio:2/3;max-height:73dvh;object-fit:contain;filter:drop-shadow(0 12px 24px #0009)}
+#julaFilm[hidden],.zoom.cinema .profile>img,.zoom.cinema #track,.zoom.cinema .steps{display:none}
+.zoom.cinema article{opacity:.42;transition:opacity .7s;animation:none}
+.zoom.cinema::backdrop{background:#100603fa}
+.zoom.cinema.hold .profile{animation:dimScene 5s ease both}
+@keyframes dimScene{to{filter:sepia(.9) brightness(.12);transform:scale(1.035)}}
+@media(max-width:760px){.zoom.cinema .profile{display:block}.zoom.cinema article{display:none}#julaFilm{height:80dvh}}
+#intro.story #hostText{font-size:clamp(18px,2.1vw,38px);min-height:3.75em}
+#intro.story #hostPhoto{animation:arrive 1s both,lamplight 6s ease-in-out infinite alternate}
+@keyframes lamplight{to{filter:drop-shadow(-8px 0 16px #f4a12f44) brightness(1.08)}}
+#intro.story:before{background:radial-gradient(ellipse at 24% 40%,#fb951522,transparent 58%),linear-gradient(90deg,transparent,#10030266)}
+#intro.story.dark:before{background:#0b0106aa}
+#intro.story.shot:before{animation:flare 1.4s both}
+@keyframes flare{0%{background:#ffc35c88}45%{background:#530601aa}100%{background:#0b0106aa}}
+#intro.shot #hostText{color:#8e230e}
+#storyControls{display:flex;align-items:center;justify-content:center;gap:12px}
+#storyTrack{width:min(360px,68%);height:40px}
+#intro #leaveStory{white-space:nowrap;padding:10px 12px}
+@media(max-aspect-ratio:4/5){#intro.story #hostBox{bottom:13%}#intro.story #hostText{min-height:5em;font-size:clamp(16px,4.7vw,23px)}}
+@media(max-height:500px){#intro.story #bubble{padding:16px 6%}#intro.story #hostText{font-size:16px;margin-top:8px}#intro.story #hostActions{padding-top:10px}}
+@media(prefers-reduced-motion:reduce){#intro.story:before,#intro.story #hostPhoto,.zoom.hold .profile{animation:none}}
+</style><section id="hostScene" aria-label="Marlena przedstawia gości" hidden>
 <img id="hostPhoto" src="host.webp" alt="Marlena">
 <div id="hostBox"><div id="bubble" hidden><small>★ Marlena ★</small><p id="hostText" aria-live="polite"></p></div>
-<div id="hostActions"><button id="say" hidden>Odtwórz powitanie</button><button id="continue" hidden>Przejdź dalej</button></div></div>
+<div id="hostActions"><div id="storyControls" hidden><audio id="storyTrack" controls preload="none" src="voice/story.m4a" aria-label="Opowieść Marleny"></audio><button id="leaveStory">Do kart</button></div><button id="say" hidden>Odtwórz powitanie</button><button id="continue" hidden>Przejdź dalej</button></div></div>
 </section>
 <div id="saloon">
 <h2>RODEO</h2>
@@ -221,7 +242,7 @@ body:has(#canyon:not([hidden])) main{visibility:hidden}
 <div class="row"><button id="restart" class="reset">Zacznij od nowa</button><button class="pill round" id="full" aria-label="Pełny ekran" title="Pełny ekran"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div></header>
 <section id="grid" aria-label="Karty gości"><div id="mist" aria-hidden="true"></div></section>
 <div class="foot"><div id="score" aria-live="polite"><span id="scoreText"></span><span id="count"><span id="fill"></span></span></div><button id="open" class="cta"></button></div>
-</main><dialog class="zoom" aria-labelledby="guestName guestTitle" aria-describedby="bio"><button class="round" aria-label="Zamknij">×</button><div class="profile"><img alt="" style="aspect-ratio:533/800"><article><small id="serial"></small><h2 id="guestName"></h2><h3 id="guestTitle"></h3><p id="bio"></p><audio controls hidden id="track" preload="auto" aria-label="Nagranie gościa"></audio><div class="steps"><button class="cta" id="advance"></button><button class="reset" id="return">Wróć do kart</button></div></article></div></dialog>
+</main><dialog class="zoom" aria-labelledby="guestName guestTitle" aria-describedby="bio"><button class="round" aria-label="Zamknij">×</button><div class="profile"><video id="julaFilm" hidden playsinline preload="none" src="jula.mp4" poster="21.webp" aria-label="Julia – początek gry"></video><img alt="" style="aspect-ratio:533/800"><article><small id="serial"></small><h2 id="guestName"></h2><h3 id="guestTitle"></h3><p id="bio"></p><audio controls hidden id="track" preload="auto" aria-label="Nagranie gościa"></audio><div class="steps"><button class="cta" id="advance"></button><button class="reset" id="return">Wróć do kart</button></div></article></div></dialog>
 <script>
 const bios=["W miasteczku nie ma tajemnicy, której nie dałoby się rozliczyć. Zna każdą cyfrę, każdy rachunek i niejeden sposób na odzyskanie pieniędzy, które innym przepadłyby w urzędowych papierach. Podobno nawet szeryf dwa razy zastanawia się, zanim pokaże jej swoje księgi rachunkowe.", "Kobieta, która potrafi utrzymać w ryzach nawet najbardziej niesforną bandę rewolwerowców. W przeszłości miała do czynienia z mięsnym interesem, dziś dowodzi ludźmi w wielkiej fabryce, gdzie powstają wynalazki, bez których życie na pograniczu byłoby znacznie trudniejsze. Jej rumak Matiz może nie wygląda groźnie, ale podobno niejeden szybki koń nie nadąża za jego właścicielką.", "Człowiek, którego w miasteczku zna każdy. Szacunek zdobył nie gadaniem, lecz konkretnymi interesami. Handluje częściami do koni mechanicznych i potrafi znaleźć brakujący element nawet do najbardziej rozklekotanego powozu. Kiedy Piotrek zabiera głos, reszta saloonu zazwyczaj milknie.", "W świecie, w którym większość ludzi ufa koniom i rewolwerom, Artur ufa maszynom. Testuje mechaniczne wynalazki i szuka usterek, zanim te zdążą narobić kłopotów. Potrafi godzinami rozmawiać z urządzeniem, którego nikt poza nim nie rozumie. Niektórzy twierdzą, że to on pierwszy odkryje, jeśli w miasteczku coś przestanie działać.", "Ma głowę do liczb, oko do szczegółów i talent do łączenia faktów, których inni nawet nie zauważają. W miasteczku pełni rolę komisarza, choć nie samym śledztwem żyje. Ostatnio wpadł na pomysł, by dostarczać jedzenie prosto pod drzwi mieszkańców, dzięki czemu nawet najbardziej zapracowani kowboje nie muszą ruszać się ze swoich rancz. Ma smykałkę do organizacji, ale i charakter, który nie pozwala mu łatwo odpuścić. Lepiej nie znaleźć się na jego celowniku!", "Dla niej nie ma zbyt trudnego przypadku, jeśli chodzi o czworonożnych mieszkańców miasteczka. Ratuje zwierzęta, zna się na ich charakterach i potrafi rozpoznać chorego rumaka z odległości stu kroków. W domu czekają na nią Liam i wierny pies Stormi. Lepiej nie wchodzić jej w drogę, gdy walczy o życie swojego pacjenta.", "Pojawiła się w miasteczku z dalekiego, północnego landu, a jej przeszłość owiana jest tajemnicą. Nikt dokładnie nie wie, co sprowadziło ją na Dziki Zachód. Mówi z nutą obcego akcentu i nie zawsze zdradza, co naprawdę myśli. Jedno jest pewne – nie przybyła tutaj bez powodu.", "Nic nie umknie jej uwadze. Potrafi godzinami analizować nagrania z kamer i wyłapywać szczegóły, których inni nawet nie zauważają. Dawniej pracowała przy obsłudze wesel, więc wie, że za każdym uśmiechem może kryć się jakaś historia. Jeśli ktoś myśli, że uda mu się ukryć swoje przewinienia, powinien dwa razy się zastanowić.", "Człowiek papierów, pieczątek i niekończących się procedur. W miasteczku nie załatwisz niczego bez jego podpisu. Zna wszystkie lokalne przepisy, a jego biurko skrywa więcej dokumentów niż niejeden bank. Na pierwszy rzut oka spokojny i poukładany. W końcu ktoś musi pilnować porządku w tym całym chaosie.", "Zna sekrety produkcji najlepszych kiełbas, kabanosów i parówek. Potrafi rozpoznać skład nawet najbardziej podejrzanej mieszanki. Po godzinach zajmuje się urządzaniem własnego kąta, bo nawet na Dzikim Zachodzie trzeba mieć gdzie wracać. Ma oko do szczegółów i nie lubi fuszerki.", "W miasteczku mówią, że trochę postradał zmysły. Zamiast rozmawiać o koniach i pogodzie, godzinami opowiada o programowaniu, maszynach i wynalazkach, których nikt nie potrafi zrozumieć. Twierdzi, że kiedyś wszystkie powozy będą sterowane bez woźnicy. Większość mieszkańców puka się w czoło, ale kto wie, może właśnie on wyprzedza swoją epokę?", "Zajmuje się handlem na odległość, więc nawet na Dzikim Zachodzie potrafi sprzedać coś, czego nikt jeszcze nie widział. Kocha zwierzęta bardziej niż niejednego człowieka, a mięso omija szerokim łukiem. Zawsze uśmiechnięta, życzliwa i gotowa wysłuchać cudzych problemów. Uważaj jednak – nawet najspokojniejsza dusza ma swoje granice.", "Człowiek od technicznych zagadek i usprawniania wszystkiego, co da się usprawnić. Posiada najszybszego konia w całym miasteczku – Golfa. Podobno potrafi przejechać nim przez pustynię szybciej, niż inni zdążą osiodłać swoje rumaki. Zawsze ma plan, choć nie każdy wie, dokąd właściwie zmierza.", "Naprawi każdy powóz, podłączy każdą instalację i poradzi sobie z usterką, której inni nawet nie potrafią zlokalizować. Ma jednak pewną słabość – piękne damy. Choć jego serce pozostaje oficjalnie wolne, w saloonie krążą plotki o licznych złamanych sercach. On sam twierdzi, że to tylko nieporozumienia techniczne.", "W miasteczku pilnuje, by żaden dług nie został zapomniany. Jej nazwisko pojawia się w rozmowach tych, którzy mają coś do ukrycia przed wierzycielami. Charakterystyczny tatuaż przy obojczyku sprawia, że trudno pomylić ją z kimkolwiek innym. Nie wiadomo, czy bardziej niebezpieczne są jej kontakty, czy pamięć do cudzych zobowiązań.", "Człowiek, który potrafi zrobić hałas większy niż strzelanina pod saloonem. Znany muzyk, którego rytmy rozbrzmiewają w całym miasteczku. Gdy Patryk siada za bębnami, nawet najbardziej ponury kowboj zaczyna podrygiwać. Podobno zna rytm każdej dobrej ucieczki.", "W jej laboratorium dzieją się rzeczy, których zwykli mieszkańcy saloonu nie są w stanie pojąć. Miesza, bada i eksperymentuje, a jej specjalnością są tajemnicze mikstury pachnące lepiej niż cały saloon. Niektórzy twierdzą, że potrafi zamienić zwykły wosk w prawdziwe złoto. Lepiej nie pytać, co jeszcze znajduje się w jej fiolkach.", "Buduje drogi, po których inni mogą uciekać przed szeryfem. Człowiek o niespożytej energii, zawsze gotowy do żartów i małych rozrób. Gdy w miasteczku coś się wali, Szymon najpierw sprawdza, czy da się to naprawić, a potem zastanawia się, czy przypadkiem sam nie miał z tym nic wspólnego.", "Współprowadzi z mężem mobilny interes, który serwuje jedzenie spragnionym i głodnym wędrowcom. Zna się na smakach, ale sama mięsa nie jada. Jej największą słabością są koty – podobno potrafi przerwać nawet najważniejsze spotkanie, jeśli gdzieś w pobliżu miauknie jakiś futrzasty mieszkaniec. Nie daj się zwieść jej łagodności.", "Przybył z Krakowa, by podbić gospodarczo Dziki Zachód. Prowadzi własne interesy, organizuje pojedynki strzeleckie i karmi głodnych wędrowców. Potrafi sprzedać pomysł, zanim ktokolwiek zdąży zapytać o cenę. Podobno ma więcej planów biznesowych niż mieszkańcy miasteczka koni.", "Zna ludzi, którzy znają ludzi. Zajmuje się karierami gwiazd, pilnuje ich interesów i wie, jak zrobić z przeciętnego kowboja prawdziwą sławę. W miasteczku ma sporo znajomości, a jej kontakty mogą otworzyć niemal każde drzwi. Nie każdy jednak cieszy się z tego, jak dobrze zna cudze sprawy."]
 const guests=`Klaudia|Postrach Urzędu Skarbowego
@@ -285,8 +306,10 @@ function silence(){
  if(audio.hasAttribute('src')){audio.removeAttribute('src');audio.load()}
  audio.hidden=true
 }
+let endCinema=()=>{}
 function present(i){
  if(!$('#intro').hidden||!Number.isInteger(i)||i<0||i>unlocked||i>=total)return
+ if(i===20){$('#julaFilm').preload=$('#storyTrack').preload='auto'}
  const fresh=i===unlocked
  if(fresh){unlocked++;renderDeck()}
  active=i
@@ -296,7 +319,7 @@ function present(i){
  $('#guestName').textContent=name
  $('#guestTitle').textContent=role
  $('#bio').textContent=bios[i]
- $('#advance').textContent=i===total-1?'Zakończ pokaz':i+1===unlocked?'Odkryj gościa nr '+pad(i+1)+' →':'Następna osoba →'
+ $('#advance').textContent=i===total-1?'Pomiń opis i włącz film':i+1===unlocked?'Odkryj gościa nr '+pad(i+1)+' →':'Następna osoba →'
  silence()
  if(recordings[pad(i)]){
   audio.src=recordings[pad(i)]
@@ -311,12 +334,14 @@ function present(i){
  if(fresh)zoom.classList.add('reveal')
  $('.zoom .round').focus({preventScroll:true})
 }
-$('#advance').onclick=()=>active===total-1?zoom.close():present(active+1)
+$('#advance').onclick=()=>active===20?skipBio():present(active+1)
+let skipBio
 $('#open').onclick=()=>present(unlocked)
 $('.zoom .round').onclick=$('#return').onclick=()=>zoom.close()
 zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
 zoom.onclose=()=>{
  if(zoom.open)return
+ endCinema()
  silence()
  const btn=slots[Math.min(active+1,unlocked,total-1)]
  btn?.focus({preventScroll:true})
@@ -363,6 +388,70 @@ function caption(){
 }
 const scene=$('#hostScene'),say=$('#say'),forward=$('#continue'),bubble=$('#bubble'),subtitle=$('#hostText')
 const lines=['Kowboje i kowbojki,','przed wami niezapomniany wieczór.','Przeżyjmy go razem z…']
+const clip=$('#julaFilm'),story=$('#storyTrack'),controls=$('#storyControls')
+let delay,storyFrame,lastCue=-1
+const storyCues=[[0.0, "Morderstwo w Kołłątajewie."], [2.8, "Historia, która zakończyła się strzałem."], [7.0, "Daleko na Dzikim Zachodzie, pośród bezkresnych prerii,"], [10.0, "zakurzonych dróg i małych miasteczek,"], [13.0, "leżał Kołłątajew."], [15.8, "Miejsce, w którym każdy znał każdego,"], [18.6, "gdzie interesy załatwiało się przy szklance wódki,"], [21.3, "spory rozstrzygało się przy stole,"], [23.4, "a niektóre tajemnice…"], [26.1, "lepiej byłoby zabrać ze sobą do grobu."], [29.3, "Nad porządkiem czuwał szeryf Piotr."], [32.8, "Człowiek, który znał mieszkańców i doskonale wiedział,"], [36.3, "że za niejednym uśmiechem może kryć się niejedna tajemnica."], [41.7, "Tego wieczoru wszyscy spotkali się, by wspólnie świętować."], [46.2, "Były rozmowy, śmiechy, muzyka i plany na nadchodzący rok."], [51.3, "Wśród gości była również Julia."], [55.3, "Kobieta, która znała wielu."], [58.3, "Miała szerokie kontakty i potrafiła dowiedzieć się rzeczy,"], [61.7, "o których inni woleliby nie mówić głośno."], [64.9, "Ostatnio jednak zachowywała się inaczej."], [67.8, "Była niespokojna."], [69.0, "Kilku osobom wspomniała, że odkryła coś bardzo ważnego."], [73.2, "Coś, co może zmienić życie niejednego mieszkańca Kołłątajewa i okolic."], [79.7, "Nie zdążyła jednak zdradzić swojej tajemnicy,"], [82.6, "gdy nagle…"], [84.1, "Rozległ się strzał!"], [87.7, "Muzyka ucichła."], [89.8, "Rozmowy zamarły."], [92.1, "W salonie zapadła cisza."], [95.8, "Po chwili znaleziono Julię."], [97.9, "Leżała martwa."], [100.15, "Została postrzelona."], [102.4, "Sprawca zniknął, zanim ktokolwiek zdążył zareagować."], [106.4, "Szeryf Piotr natychmiast przejął kontrolę nad sytuacją."], [109.6, "Zamknął salon. Zakazał wszystkim opuszczania miejsca zdarzenia."], [114.6, "Na miejscu znaleziono ślady"], [116.9, "wskazujące na użycie broni palnej."], [120.8, "A to mogło oznaczać tylko jedno."], [123.6, "Morderca może być jednym z tych,"], [126.2, "którzy przyszli dziś świętować z bronią u pasa."], [129.9, "Ale nie dajcie się zwieść."], [131.9, "Nie każdy, kto nosi przy sobie broń palną, jest zabójcą."], [137.2, "I nie każdy, kto wygląda niewinnie, ma czyste sumienie."], [142.2, "Julia przed śmiercią próbowała zostawić wskazówki."], [145.9, "Być może ktoś z was znał jej sekret."], [149.0, "Być może ktoś widział coś podejrzanego."], [152.5, "A być może…"], [154.4, "ktoś tutaj doskonale wie, co się stało tamtej nocy."]]
+function updateStory(){
+ const t=story.currentTime
+ const n=storyCues.findLastIndex(c=>c[0]<=t)
+ if(n>=0&&n!==lastCue){
+  lastCue=n
+  subtitle.textContent=storyCues[n][1]
+  intro.classList.toggle('shot',storyCues[n][0]===84.1)
+  intro.classList.toggle('dark',t>=84.1&&t<103)
+ }
+}
+function followStory(){
+ updateStory()
+ if(!story.paused)storyFrame=requestAnimationFrame(followStory)
+}
+story.onplaying=()=>{cancelAnimationFrame(storyFrame);followStory()}
+story.ontimeupdate=story.onseeked=updateStory
+endCinema=() =>{
+ clearTimeout(delay)
+ clip.pause()
+ clip.hidden=true
+ zoom.classList.remove('cinema','hold')
+}
+audio.onended=()=>{if(audio.ended)skipBio()}
+skipBio=()=>{
+ if(!zoom.open||active!==20||!clip.hidden)return
+ audio.pause(); zoom.classList.add('cinema')
+ clip.hidden=false
+ clip.currentTime=0
+ zoom.scrollTop=0
+ clip.controls=false
+ clip.play().catch(()=>{clip.controls=true})
+}
+clip.onpause=()=>{if(!clip.ended)clip.controls=true}
+clip.onended=()=>{
+ if(!zoom.open||clip.hidden)return
+ clip.controls=false
+ zoom.classList.add('hold')
+ delay=setTimeout(()=>{
+  if(!zoom.open||clip.hidden)return
+  zoom.close()
+  main.inert=true
+  intro.classList.add('talking','story')
+  scene.setAttribute('aria-label','Marlena opowiada o Julii')
+  intro.hidden=scene.hidden=bubble.hidden=controls.hidden=false
+  say.hidden=forward.hidden=true
+  lastCue=-1
+  story.currentTime=0
+  updateStory()
+  story.play().catch(()=>story.focus())
+ },5000)
+}
+$('#leaveStory').onclick=()=>{
+ story.pause()
+ cancelAnimationFrame(storyFrame)
+ controls.hidden=scene.hidden=true
+ intro.classList.remove('story','talking','shot','dark')
+ scene.setAttribute('aria-label','Marlena przedstawia gości')
+ closeIntro()
+ slots[20].focus()
+}
+
 function syncSpeech(){
  const t=greeting.currentTime
  const line=lines[t<1.46?0:t<3.66?1:2]
@@ -386,8 +475,8 @@ function introduce(){
  timer=setTimeout(speak,1000)
 }
 greeting.onplaying=()=>{bubble.hidden=false;say.hidden=true;syncSpeech()}
-greeting.ontimeupdate=()=>{if(!scene.hidden)syncSpeech()}
-greeting.onpause=()=>{if(!scene.hidden&&!greeting.ended&&!greeting.error)say.hidden=false}
+greeting.ontimeupdate=()=>{if(!scene.hidden&&controls.hidden)syncSpeech()}
+greeting.onpause=()=>{if(controls.hidden&&!scene.hidden&&!greeting.ended&&!greeting.error)say.hidden=false}
 greeting.onended=()=>{
  if(scene.hidden)return
  say.hidden=true;subtitle.textContent=lines[2]
