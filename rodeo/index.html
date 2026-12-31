@@ -243,6 +243,73 @@ body:has(#canyon:not([hidden])) main{visibility:hidden}
 <section id="grid" aria-label="Karty gości"><div id="mist" aria-hidden="true"></div></section>
 <div class="foot"><div id="score" aria-live="polite"><span id="scoreText"></span><span id="count"><span id="fill"></span></span></div><button id="open" class="cta"></button></div>
 </main><dialog class="zoom" aria-labelledby="guestName guestTitle" aria-describedby="bio"><button class="round" aria-label="Zamknij">×</button><div class="profile"><video id="julaFilm" hidden playsinline preload="none" src="jula.mp4" poster="21.webp" aria-label="Julia – początek gry"></video><img alt="" style="aspect-ratio:533/800"><article><small id="serial"></small><h2 id="guestName"></h2><h3 id="guestTitle"></h3><p id="bio"></p><audio controls hidden id="track" preload="auto" aria-label="Nagranie gościa"></audio><div class="steps"><button class="cta" id="advance"></button><button class="reset" id="return">Wróć do kart</button></div></article></div></dialog>
+<dialog id="casefile" aria-labelledby="caseTitle">
+<div class="desk">
+<div class="caseHead"><button class="reset" id="backDeck">← Karty</button><div><small>★ &nbsp; BIURO SZERYFA &nbsp; ★</small><h2 id="caseTitle">Tablica śledztwa</h2></div><div><button class="reset" id="undoMove">↶ Cofnij</button> <button class="reset" id="clearCase">Wyczyść</button></div></div>
+<div class="tables">
+<section data-group="0"><h3>Do sprawdzenia <b></b></h3><div class="pile"></div></section>
+<section data-group="1"><h3>♠ &nbsp;Podejrzani <b></b></h3><div class="pile"></div></section>
+<section data-group="2"><h3>✓ &nbsp;Niewinni <b></b></h3><div class="pile"></div></section>
+</div>
+<div class="hint" aria-live="polite">Przeciągnij kartę do wybranej grupy lub kliknij ją, żeby zobaczyć szczegóły.</div>
+</div>
+</dialog>
+<dialog id="verdict"><button class="round" aria-label="Zamknij">×</button><img alt=""><h2></h2><strong></strong><p></p><div><button>Do sprawdzenia</button><button>Podejrzani</button><button>Niewinni</button></div></dialog>
+<style>
+#casefile{margin:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;border-radius:0;color:#ffe4ae;background:linear-gradient(#10090480,#110905b0),url(bar.webp) center/cover}
+body:has(#casefile[open]){overflow:hidden}
+.desk{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1.6vh;max-width:1700px;margin:auto;padding:2vh 3vw;animation:appear .55s both}
+.caseHead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center}
+.caseHead>*:first-child{justify-self:start}.caseHead>*:last-child{justify-self:end}
+.caseHead small{font:700 11px Georgia;letter-spacing:.25em;color:#e3aa5e}
+.caseHead h2{font:bold clamp(25px,4.6vh,60px)/1.1 Georgia;margin:4px 0}
+.caseHead button:disabled{opacity:.42}
+.tables{display:grid;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.5vh}
+.tables section{--accent:#ebbf7a;--glow:#bd813a55;min-height:0;min-width:0;border:1px solid var(--accent);border-radius:12px;background:linear-gradient(145deg,var(--glow),#140c08e8 70%),url(oak.webp) center/cover;display:flex;flex-direction:column;box-shadow:inset 0 0 36px #100703;transition:box-shadow .25s}
+.tables [data-group="0"]{grid-row:span 2}
+.tables [data-group="1"]{--accent:#ff9781;--glow:#9c120ebe}
+.tables [data-group="2"]{--accent:#9bfad6;--glow:#08624fce}
+.tables h3{margin:0;text-align:center;color:var(--accent);font:bold clamp(18px,2.9vh,32px) Georgia;background:#0d0705bc;padding:1.1vh 0;border-bottom:1px solid #ffdfa933;border-radius:12px 12px 0 0}
+.tables b{display:inline-block;font:700 13px Arial;padding:4px 9px;border-radius:20px;background:var(--accent);color:#1d120b;vertical-align:middle}
+.pile{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:clamp(7px,1vw,18px);overflow:auto;padding:clamp(9px,1.3vw,24px);scrollbar-width:thin;scrollbar-color:#dbae74 #170d07;overscroll-behavior:contain}
+.pile:empty{display:grid;place-content:center;grid-template-columns:auto;margin:14px;border:1px dashed var(--accent);border-radius:8px;opacity:.76}
+.pile:empty:after{content:'Przeciągnij tutaj';color:var(--accent);font:italic 18px Georgia}
+.portrait{position:relative;display:grid;grid-template-rows:1fr auto;justify-self:center;width:100%;max-width:14vh;height:clamp(100px,15vh,185px);background:#efd099;color:#321b0c;border:3px solid #ebc287;border-radius:4px;box-shadow:0 6px 12px #100702b0;cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none;transition:transform .18s;font:bold clamp(12px,1.15vw,20px)/1.5 Georgia;transform:rotate(-1deg)}
+.portrait:nth-child(even){transform:rotate(1.6deg)}
+.portrait i{background:var(--photo) center 49%/cover;border-radius:2px;pointer-events:none;background-size:cover}
+.portrait i:after{content:attr(data-no);position:absolute;top:-4px;left:-4px;padding:4px;background:#351909;color:#ffdc91;font:700 11px Arial;border-radius:2px}
+.portrait:hover{transform:translateY(-3px) rotate(0)}
+[data-group="1"] .portrait{animation:danger 2s infinite alternate;border-color:#fa7b57;background:#ffa783}
+[data-group="2"] .portrait{animation:halo 3s infinite alternate;border-color:#94e6b9;background:#baf3ce}
+[data-group] .portrait i{background-size:140% auto}
+@keyframes danger{from{box-shadow:0 0 6px #f23619}70%{box-shadow:0 0 19px #ff3717,0 0 4px #ffcf84}to{box-shadow:0 0 12px #ed2401}}
+@keyframes halo{from{box-shadow:0 0 7px #54e6b288}to{box-shadow:0 0 21px #5effc3,0 0 5px #fff}}
+.tables section.over{box-shadow:inset 0 0 80px var(--glow);outline:3px solid var(--accent)}
+.ghost{position:fixed;z-index:20;pointer-events:none;opacity:.96;rotate:7deg;box-shadow:0 15px 25px #000b}
+.hint{text-align:center;font:normal 15px Arial;color:#ffdfaf}
+#verdict{width:520px;text-align:center;background:radial-gradient(#fff4d4,#e7b773);border:4px double #704620}
+#verdict img{width:min(130px,21vh);box-shadow:0 5px 12px #42171366}
+#verdict .round{position:absolute;right:12px;top:10px;color:white}
+#verdict h2{margin:10px 0;font:700 32px Georgia}
+#verdict p{font:16px/1.45 Arial}
+#verdict div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#verdict div button{background:#53301b;color:white;padding:12px;border-radius:20px;font-size:14px}
+#verdict div button:nth-child(2){background:#941f14}
+#verdict div button:last-child{background:#105344}
+@media(max-width:850px) and (orientation:portrait){
+.desk{padding:10px 2vw;gap:9px}.caseHead h2{font-size:20px}.caseHead small{font-size:8px;letter-spacing:.1em}.caseHead button{padding:6px;font-size:12px}.caseHead>*:last-child{display:grid;gap:3px}
+.tables{grid-template-rows:1.15fr 1fr;gap:8px}.tables [data-group="0"]{grid-column:span 2;grid-row:auto}
+.tables h3{font-size:16px;padding:7px 0}.tables b{font-size:11px;padding:3px 6px}
+.pile{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:10px}
+[data-group="0"] .pile{grid-template-columns:repeat(4,minmax(0,1fr))}
+.portrait{height:clamp(81px,12vh,130px);font-size:clamp(10px,3vw,16px)}
+.pile:empty{margin:6px}.pile:empty:after,.hint{font-size:13px}
+}
+@media(max-height:550px){.caseHead small,.hint{display:none}.tables h3{font-size:15px}.portrait{height:85px;max-width:75px}.desk{gap:4px}.caseHead button{padding:6px}}
+@media(prefers-reduced-motion:reduce){.tables .portrait,.desk{animation:none!important}}
+.caseScroll:not([hidden]){display:inline-flex;margin-left:5px;gap:4px}.caseScroll button{border:1px solid currentColor;border-radius:20px;font:700 16px Arial;width:26px;height:26px}.ghost i{background-size:140% auto}@media(max-width:500px){.tables h3{font-size:14px}.tables h3:has(.caseScroll:not([hidden])){font-size:12px}.caseScroll button{width:22px;height:23px}.tables b{padding:3px 4px}.caseScroll{margin-left:2px!important}}
+</style>
+
 <script>
 const bios=["W miasteczku nie ma tajemnicy, której nie dałoby się rozliczyć. Zna każdą cyfrę, każdy rachunek i niejeden sposób na odzyskanie pieniędzy, które innym przepadłyby w urzędowych papierach. Podobno nawet szeryf dwa razy zastanawia się, zanim pokaże jej swoje księgi rachunkowe.", "Kobieta, która potrafi utrzymać w ryzach nawet najbardziej niesforną bandę rewolwerowców. W przeszłości miała do czynienia z mięsnym interesem, dziś dowodzi ludźmi w wielkiej fabryce, gdzie powstają wynalazki, bez których życie na pograniczu byłoby znacznie trudniejsze. Jej rumak Matiz może nie wygląda groźnie, ale podobno niejeden szybki koń nie nadąża za jego właścicielką.", "Człowiek, którego w miasteczku zna każdy. Szacunek zdobył nie gadaniem, lecz konkretnymi interesami. Handluje częściami do koni mechanicznych i potrafi znaleźć brakujący element nawet do najbardziej rozklekotanego powozu. Kiedy Piotrek zabiera głos, reszta saloonu zazwyczaj milknie.", "W świecie, w którym większość ludzi ufa koniom i rewolwerom, Artur ufa maszynom. Testuje mechaniczne wynalazki i szuka usterek, zanim te zdążą narobić kłopotów. Potrafi godzinami rozmawiać z urządzeniem, którego nikt poza nim nie rozumie. Niektórzy twierdzą, że to on pierwszy odkryje, jeśli w miasteczku coś przestanie działać.", "Ma głowę do liczb, oko do szczegółów i talent do łączenia faktów, których inni nawet nie zauważają. W miasteczku pełni rolę komisarza, choć nie samym śledztwem żyje. Ostatnio wpadł na pomysł, by dostarczać jedzenie prosto pod drzwi mieszkańców, dzięki czemu nawet najbardziej zapracowani kowboje nie muszą ruszać się ze swoich rancz. Ma smykałkę do organizacji, ale i charakter, który nie pozwala mu łatwo odpuścić. Lepiej nie znaleźć się na jego celowniku!", "Dla niej nie ma zbyt trudnego przypadku, jeśli chodzi o czworonożnych mieszkańców miasteczka. Ratuje zwierzęta, zna się na ich charakterach i potrafi rozpoznać chorego rumaka z odległości stu kroków. W domu czekają na nią Liam i wierny pies Stormi. Lepiej nie wchodzić jej w drogę, gdy walczy o życie swojego pacjenta.", "Pojawiła się w miasteczku z dalekiego, północnego landu, a jej przeszłość owiana jest tajemnicą. Nikt dokładnie nie wie, co sprowadziło ją na Dziki Zachód. Mówi z nutą obcego akcentu i nie zawsze zdradza, co naprawdę myśli. Jedno jest pewne – nie przybyła tutaj bez powodu.", "Nic nie umknie jej uwadze. Potrafi godzinami analizować nagrania z kamer i wyłapywać szczegóły, których inni nawet nie zauważają. Dawniej pracowała przy obsłudze wesel, więc wie, że za każdym uśmiechem może kryć się jakaś historia. Jeśli ktoś myśli, że uda mu się ukryć swoje przewinienia, powinien dwa razy się zastanowić.", "Człowiek papierów, pieczątek i niekończących się procedur. W miasteczku nie załatwisz niczego bez jego podpisu. Zna wszystkie lokalne przepisy, a jego biurko skrywa więcej dokumentów niż niejeden bank. Na pierwszy rzut oka spokojny i poukładany. W końcu ktoś musi pilnować porządku w tym całym chaosie.", "Zna sekrety produkcji najlepszych kiełbas, kabanosów i parówek. Potrafi rozpoznać skład nawet najbardziej podejrzanej mieszanki. Po godzinach zajmuje się urządzaniem własnego kąta, bo nawet na Dzikim Zachodzie trzeba mieć gdzie wracać. Ma oko do szczegółów i nie lubi fuszerki.", "W miasteczku mówią, że trochę postradał zmysły. Zamiast rozmawiać o koniach i pogodzie, godzinami opowiada o programowaniu, maszynach i wynalazkach, których nikt nie potrafi zrozumieć. Twierdzi, że kiedyś wszystkie powozy będą sterowane bez woźnicy. Większość mieszkańców puka się w czoło, ale kto wie, może właśnie on wyprzedza swoją epokę?", "Zajmuje się handlem na odległość, więc nawet na Dzikim Zachodzie potrafi sprzedać coś, czego nikt jeszcze nie widział. Kocha zwierzęta bardziej niż niejednego człowieka, a mięso omija szerokim łukiem. Zawsze uśmiechnięta, życzliwa i gotowa wysłuchać cudzych problemów. Uważaj jednak – nawet najspokojniejsza dusza ma swoje granice.", "Człowiek od technicznych zagadek i usprawniania wszystkiego, co da się usprawnić. Posiada najszybszego konia w całym miasteczku – Golfa. Podobno potrafi przejechać nim przez pustynię szybciej, niż inni zdążą osiodłać swoje rumaki. Zawsze ma plan, choć nie każdy wie, dokąd właściwie zmierza.", "Naprawi każdy powóz, podłączy każdą instalację i poradzi sobie z usterką, której inni nawet nie potrafią zlokalizować. Ma jednak pewną słabość – piękne damy. Choć jego serce pozostaje oficjalnie wolne, w saloonie krążą plotki o licznych złamanych sercach. On sam twierdzi, że to tylko nieporozumienia techniczne.", "W miasteczku pilnuje, by żaden dług nie został zapomniany. Jej nazwisko pojawia się w rozmowach tych, którzy mają coś do ukrycia przed wierzycielami. Charakterystyczny tatuaż przy obojczyku sprawia, że trudno pomylić ją z kimkolwiek innym. Nie wiadomo, czy bardziej niebezpieczne są jej kontakty, czy pamięć do cudzych zobowiązań.", "Człowiek, który potrafi zrobić hałas większy niż strzelanina pod saloonem. Znany muzyk, którego rytmy rozbrzmiewają w całym miasteczku. Gdy Patryk siada za bębnami, nawet najbardziej ponury kowboj zaczyna podrygiwać. Podobno zna rytm każdej dobrej ucieczki.", "W jej laboratorium dzieją się rzeczy, których zwykli mieszkańcy saloonu nie są w stanie pojąć. Miesza, bada i eksperymentuje, a jej specjalnością są tajemnicze mikstury pachnące lepiej niż cały saloon. Niektórzy twierdzą, że potrafi zamienić zwykły wosk w prawdziwe złoto. Lepiej nie pytać, co jeszcze znajduje się w jej fiolkach.", "Buduje drogi, po których inni mogą uciekać przed szeryfem. Człowiek o niespożytej energii, zawsze gotowy do żartów i małych rozrób. Gdy w miasteczku coś się wali, Szymon najpierw sprawdza, czy da się to naprawić, a potem zastanawia się, czy przypadkiem sam nie miał z tym nic wspólnego.", "Współprowadzi z mężem mobilny interes, który serwuje jedzenie spragnionym i głodnym wędrowcom. Zna się na smakach, ale sama mięsa nie jada. Jej największą słabością są koty – podobno potrafi przerwać nawet najważniejsze spotkanie, jeśli gdzieś w pobliżu miauknie jakiś futrzasty mieszkaniec. Nie daj się zwieść jej łagodności.", "Przybył z Krakowa, by podbić gospodarczo Dziki Zachód. Prowadzi własne interesy, organizuje pojedynki strzeleckie i karmi głodnych wędrowców. Potrafi sprzedać pomysł, zanim ktokolwiek zdąży zapytać o cenę. Podobno ma więcej planów biznesowych niż mieszkańcy miasteczka koni.", "Zna ludzi, którzy znają ludzi. Zajmuje się karierami gwiazd, pilnuje ich interesów i wie, jak zrobić z przeciętnego kowboja prawdziwą sławę. W miasteczku ma sporo znajomości, a jej kontakty mogą otworzyć niemal każde drzwi. Nie każdy jednak cieszy się z tego, jak dobrze zna cudze sprawy."]
 const guests=`Klaudia|Postrach Urzędu Skarbowego
@@ -296,8 +363,8 @@ function renderDeck(){
  })
  $('#scoreText').textContent='Odkryto '+unlocked+' z '+total
  $('#fill').style.width=100*unlocked/total+'%'
- $('#open').textContent=unlocked<total?'Odkryj gościa nr '+pad(unlocked)+' →':'Wszyscy odkryci ★'
- $('#open').disabled=unlocked===total
+ $('#open').textContent=unlocked<total?'Odkryj gościa nr '+pad(unlocked)+' →':'Tablica śledztwa →'
+ $('#open').disabled=false
  try{localStorage.setItem(progressKey,unlocked)}catch{}
 }
 function silence(){
@@ -336,7 +403,6 @@ function present(i){
 }
 $('#advance').onclick=()=>active===20?skipBio():present(active+1)
 let skipBio
-$('#open').onclick=()=>present(unlocked)
 $('.zoom .round').onclick=$('#return').onclick=()=>zoom.close()
 zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
 zoom.onclose=()=>{
@@ -347,9 +413,10 @@ zoom.onclose=()=>{
  btn?.focus({preventScroll:true})
  btn?.scrollIntoView({block:'nearest',behavior:reduce?'instant':'smooth'})
 }
+let clearBoard
 $('#restart').onclick=()=>{
- if(!unlocked||!confirm('Zakryć wszystkie karty i wrócić do gościa nr 01?'))return
- unlocked=0;renderDeck();window.scrollTo(0,0)
+ if(!unlocked||!confirm('Wyczyścić tablicę i wrócić do gościa nr 01?'))return
+ clearBoard();unlocked=0;renderDeck();window.scrollTo(0,0)
 }
 renderDeck()
 const full=$('#full')
@@ -413,10 +480,16 @@ endCinema=() =>{
  clip.hidden=true
  zoom.classList.remove('cinema','hold')
 }
-audio.onended=()=>{if(audio.ended)skipBio()}
+audio.onended=()=>{
+ if(audio.ended&&active===20&&zoom.open){
+  clearTimeout(delay)
+  delay=setTimeout(()=>{if(audio.ended)skipBio()},3000)
+ }
+}
+audio.onplay=()=>{if(clip.hidden)clearTimeout(delay)}
 skipBio=()=>{
  if(!zoom.open||active!==20||!clip.hidden)return
- audio.pause(); zoom.classList.add('cinema')
+ clearTimeout(delay);audio.pause(); zoom.classList.add('cinema')
  clip.hidden=false
  clip.currentTime=0
  zoom.scrollTop=0
@@ -451,6 +524,113 @@ $('#leaveStory').onclick=()=>{
  closeIntro()
  slots[20].focus()
 }
+
+const board=$('#casefile'),verdict=$('#verdict'),piles=[...board.querySelectorAll('.pile')],undo=$('#undoMove'),caseKey='rodeo.case.v1'
+let groups=Array(20).fill(0),historyMoves=[],drag=null,ignore=false
+try{
+ const saved=JSON.parse(localStorage.getItem(caseKey))
+ if(Array.isArray(saved)&&saved.length===20&&saved.every(x=>[0,1,2].includes(x)))groups=saved
+}catch{}
+const cards=groups.map((_,i)=>{
+ const btn=document.createElement('button')
+ btn.className='portrait'
+ btn.style.setProperty('--photo','url('+pad(i)+'.webp)')
+ btn.innerHTML='<i data-no="'+pad(i)+'"></i>'+guests[i][0]
+ btn.title=pad(i)+' · '+guests[i].join(' — ')
+ btn.setAttribute('aria-label',btn.title)
+ btn.oncontextmenu=e=>e.preventDefault()
+ btn.onclick=e=>{
+  if(ignore&&e.detail)return
+  verdict.querySelector('img').src=pad(i)+'.webp'
+  verdict.querySelector('h2').textContent=guests[i][0]
+  verdict.querySelector('strong').textContent=guests[i][1]
+  verdict.querySelector('p').textContent=bios[i]
+  verdict.querySelectorAll('div button').forEach((choice,g)=>choice.onclick=()=>{verdict.close();move(i,g)})
+  verdict.showModal()
+ }
+ btn.onpointerdown=e=>{
+  if(e.button!==0||drag)return
+  ignore=false
+  btn.setPointerCapture(e.pointerId)
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,i,btn}
+ }
+ return btn
+})
+function draw(){
+ cards.forEach((card,i)=>{if(card.parentElement!==piles[groups[i]])piles[groups[i]].append(card)})
+ piles.forEach(p=>p.parentElement.querySelector('b').textContent=p.childElementCount)
+ undo.disabled=!historyMoves.length
+ try{localStorage.setItem(caseKey,JSON.stringify(groups))}catch{}
+}
+function move(i,g){
+ if(groups[i]===g)return
+ historyMoves.push(groups.slice())
+ groups[i]=g
+ draw()
+ cards[i].scrollIntoView({block:'nearest'})
+ if(!reduce)cards[i].animate([{transform:'scale(1.13) rotate(5deg)'},{transform:'scale(1)'}],{duration:320})
+}
+function target(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-group]')}
+board.onpointermove=e=>{
+ if(!drag||e.pointerId!==drag.id)return
+ const d=drag
+ if(!d.copy){
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return
+  ignore=true
+  d.copy=d.btn.cloneNode(true)
+  d.copy.classList.add('ghost')
+  d.copy.setAttribute('aria-hidden','true')
+  d.copy.tabIndex=-1
+  d.copy.style.width=d.btn.offsetWidth+'px'
+  d.copy.style.height=d.btn.offsetHeight+'px'
+  board.append(d.copy)
+  d.btn.style.opacity='.32'
+ }
+ d.copy.style.left=e.clientX-d.copy.offsetWidth/2+'px'
+ d.copy.style.top=e.clientY-d.copy.offsetHeight/2+'px'
+ const hit=target(e)
+ piles.forEach(p=>p.parentElement.classList.toggle('over',p.parentElement===hit))
+}
+function release(e){
+ if(!drag||e&&e.pointerId!==drag.id)return
+ const d=drag;drag=null
+ d.btn.style.opacity=''
+ d.copy?.remove()
+ piles.forEach(p=>p.parentElement.classList.remove('over'))
+ if(d.copy&&e?.type==='pointerup'){
+  const dest=target(e)
+  if(dest)move(d.i,Number(dest.dataset.group))
+ }
+}
+board.onpointerup=board.onpointercancel=board.onlostpointercapture=release
+board.onclose=()=>release()
+verdict.querySelector('.round').onclick=()=>verdict.close()
+undo.onclick=()=>{if(historyMoves.length){groups=historyMoves.pop();draw()}}
+$('#clearCase').onclick=()=>{
+ if(groups.some(Boolean)&&confirm('Przenieść wszystkie osoby do grupy „Do sprawdzenia”?')){
+  historyMoves.push(groups.slice());groups.fill(0);draw()
+ }
+}
+$('#backDeck').onclick=()=>board.close()
+clearBoard=()=>{groups.fill(0);historyMoves=[];draw()}
+function showCase(){draw();board.showModal()}
+story.onended=()=>{if(!controls.hidden){$('#leaveStory').click();showCase()}}
+$('#open').onclick=()=>unlocked===total?showCase():present(unlocked)
+piles.forEach(p=>{
+ const arrows=document.createElement('span')
+ arrows.className='caseScroll'
+ for(const direction of [-1,1]){
+  const btn=document.createElement('button')
+  btn.textContent=direction<0?'↑':'↓'
+  btn.setAttribute('aria-label',direction<0?'Przewiń w górę':'Przewiń w dół')
+  btn.onclick=()=>p.scrollBy({top:direction*p.clientHeight*.8,behavior:reduce?'instant':'smooth'})
+  arrows.append(btn)
+ }
+ p.previousElementSibling.append(arrows)
+ function refresh(){arrows.hidden=p.scrollHeight<=p.clientHeight+1}
+ new ResizeObserver(refresh).observe(p)
+ new MutationObserver(refresh).observe(p,{childList:true})
+})
 
 function syncSpeech(){
  const t=greeting.currentTime
